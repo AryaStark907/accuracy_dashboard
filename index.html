@@ -7,215 +7,222 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg:       #f5f4fb;
-    --surface:  #ffffff;
-    --surface2: #f0eef9;
-    --surface3: #e8e5f4;
-    --border:   #e3dff2;
-    --border2:  #c9c2e8;
-    --text:     #1c1830;
-    --text2:    #6b638f;
-    --text3:    #a89ec8;
-    --purple:        #6c47ff;
-    --purple-mid:    #8b6aff;
-    --purple-light:  #ede9ff;
-    --purple-lighter:#f5f3ff;
-    --purple-border: #c4b8ff;
-    --green:     #0fa86e;
-    --green-dim: #e8f7f2;
-    --green-bdr: #a3dfc9;
-    --amber:     #c97c0a;
-    --amber-dim: #fef4e2;
-    --amber-bdr: #f8d493;
-    --red:       #d63a4a;
-    --red-dim:   #fdeef0;
-    --red-bdr:   #f4b3bb;
-    --gray-dim:  #f0eef9;
-    --gray-bdr:  #cdc8e8;
-    --mono: 'DM Mono', monospace;
-    --sans: 'DM Sans', sans-serif;
-    --r: 8px; --r-lg: 12px;
-    --shadow-sm: 0 1px 3px rgba(108,71,255,0.07), 0 1px 2px rgba(0,0,0,0.04);
-    --shadow: 0 2px 8px rgba(108,71,255,0.08), 0 1px 3px rgba(0,0,0,0.05);
-  }
-  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.5; min-height: 100vh; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#f5f4fb; --surface:#fff; --surface2:#f0eef9; --surface3:#e8e5f4;
+  --border:#e3dff2; --border2:#c9c2e8;
+  --text:#1c1830; --text2:#6b638f; --text3:#a89ec8;
+  --purple:#6c47ff; --purple-mid:#8b6aff; --purple-light:#ede9ff;
+  --purple-lighter:#f5f3ff; --purple-border:#c4b8ff;
+  --green:#0fa86e; --green-dim:#e8f7f2; --green-bdr:#a3dfc9;
+  --amber:#c97c0a; --amber-dim:#fef4e2; --amber-bdr:#f8d493;
+  --red:#d63a4a; --red-dim:#fdeef0; --red-bdr:#f4b3bb;
+  --gray-dim:#f0eef9; --gray-bdr:#cdc8e8;
+  --mono:'DM Mono',monospace; --sans:'DM Sans',sans-serif;
+  --r:8px; --r-lg:12px;
+  --shadow-sm:0 1px 3px rgba(108,71,255,.07),0 1px 2px rgba(0,0,0,.04);
+  --shadow:0 2px 8px rgba(108,71,255,.08),0 1px 3px rgba(0,0,0,.05);
+  --shadow-lg:0 8px 32px rgba(108,71,255,.15),0 2px 8px rgba(0,0,0,.08);
+}
+body { background:var(--bg); color:var(--text); font-family:var(--sans); font-size:14px; line-height:1.5; min-height:100vh; }
 
-  /* HEADER */
-  .header {
-    background: var(--surface); border-bottom: 1px solid var(--border);
-    padding: 0 28px; height: 58px;
-    display: flex; align-items: center; justify-content: space-between;
-    position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm);
-  }
-  .header-left { display: flex; align-items: center; gap: 12px; }
-  .logo { width: 32px; height: 32px; background: var(--purple); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 8px rgba(108,71,255,0.3); }
-  .logo svg { width: 16px; height: 16px; fill: #fff; }
-  .header h1 { font-size: 14.5px; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
-  .header-sub { font-size: 11px; color: var(--text3); font-family: var(--mono); }
-  .header-right { display: flex; align-items: center; gap: 10px; }
-  .data-badge { font-family: var(--mono); font-size: 11px; color: var(--text2); border: 1px solid var(--border2); background: var(--surface2); padding: 4px 11px; border-radius: 20px; display: flex; align-items: center; gap: 6px; }
-  .data-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2.5s ease-in-out infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
-  .refresh-btn { font-family: var(--mono); font-size: 11px; color: var(--text2); border: 1px solid var(--border2); background: var(--surface2); padding: 4px 11px; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all 0.12s; }
-  .refresh-btn:hover { border-color: var(--purple-border); color: var(--purple); background: var(--purple-lighter); }
-  .refresh-btn svg { transition: transform 0.4s; }
-  .refresh-btn.spinning svg { animation: spin 0.7s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .countdown { font-family: var(--mono); font-size: 10px; color: var(--text3); }
+/* ── HEADER ── */
+.header { background:var(--surface); border-bottom:1px solid var(--border); padding:0 28px; height:58px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; box-shadow:var(--shadow-sm); }
+.header-left { display:flex; align-items:center; gap:12px; }
+.logo { width:32px; height:32px; background:var(--purple); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 2px 8px rgba(108,71,255,.3); }
+.logo svg { width:16px; height:16px; fill:#fff; }
+.header h1 { font-size:14.5px; font-weight:600; color:var(--text); letter-spacing:-.01em; }
+.header-sub { font-size:11px; color:var(--text3); font-family:var(--mono); }
+.header-right { display:flex; align-items:center; gap:8px; }
+.hbtn { font-family:var(--mono); font-size:11px; color:var(--text2); border:1px solid var(--border2); background:var(--surface2); padding:5px 12px; border-radius:20px; cursor:pointer; display:flex; align-items:center; gap:5px; transition:all .12s; white-space:nowrap; }
+.hbtn:hover { border-color:var(--purple-border); color:var(--purple); background:var(--purple-lighter); }
+.hbtn.primary { background:var(--purple); color:#fff; border-color:var(--purple); }
+.hbtn.primary:hover { background:var(--purple-mid); }
+.hbtn.danger { border-color:var(--red-bdr); color:var(--red); background:var(--red-dim); }
+.hbtn.danger:hover { background:var(--red); color:#fff; }
+.data-badge { font-family:var(--mono); font-size:11px; color:var(--text2); border:1px solid var(--border2); background:var(--surface2); padding:4px 11px; border-radius:20px; display:flex; align-items:center; gap:6px; }
+.dot { width:6px; height:6px; border-radius:50%; background:var(--purple); }
 
-  /* LAYOUT */
-  .main { display: flex; height: calc(100vh - 58px); }
+/* ── LAYOUT ── */
+.main { display:flex; height:calc(100vh - 58px); }
 
-  /* SIDEBAR */
-  .sidebar { width: 268px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border); padding: 20px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; }
-  .filter-section { display: flex; flex-direction: column; gap: 9px; }
-  .filter-label { font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: var(--text3); }
+/* ── SIDEBAR ── */
+.sidebar { width:268px; flex-shrink:0; background:var(--surface); border-right:1px solid var(--border); padding:20px 16px; overflow-y:auto; display:flex; flex-direction:column; gap:22px; }
+.filter-section { display:flex; flex-direction:column; gap:9px; }
+.filter-label { font-family:var(--mono); font-size:9.5px; font-weight:500; letter-spacing:.11em; text-transform:uppercase; color:var(--text3); }
+.tol-display { font-family:var(--mono); font-size:21px; font-weight:500; color:var(--purple); letter-spacing:-.02em; margin:2px 0 6px; }
+.tol-display span { font-size:12px; color:var(--text3); font-weight:400; }
+.tol-track { display:flex; flex-wrap:wrap; gap:3px; }
+.tol-btn { flex:1; min-width:36px; background:var(--surface2); border:1px solid var(--border); border-radius:5px; color:var(--text3); font-family:var(--mono); font-size:9px; font-weight:500; padding:6px 2px; cursor:pointer; text-align:center; transition:all .12s; }
+.tol-btn:hover { border-color:var(--purple-border); color:var(--purple-mid); background:var(--purple-lighter); }
+.tol-btn.active { background:var(--purple-light); border-color:var(--purple); color:var(--purple); box-shadow:0 0 0 1px var(--purple); }
+.verdict-filters { display:flex; flex-direction:column; gap:5px; }
+.verdict-toggle { display:flex; align-items:center; justify-content:space-between; padding:9px 11px; border-radius:var(--r); border:1px solid var(--border); background:var(--surface2); cursor:pointer; transition:all .12s; user-select:none; }
+.verdict-toggle:hover { border-color:var(--border2); }
+.verdict-toggle.active-pass { background:var(--green-dim); border-color:var(--green-bdr); }
+.verdict-toggle.active-cond { background:var(--amber-dim); border-color:var(--amber-bdr); }
+.verdict-toggle.active-fail { background:var(--red-dim); border-color:var(--red-bdr); }
+.verdict-toggle.active-na { background:var(--gray-dim); border-color:var(--gray-bdr); }
+.vt-left { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:500; color:var(--text); }
+.vt-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.dot-pass{background:var(--green)} .dot-cond{background:var(--amber)} .dot-fail{background:var(--red)} .dot-na{background:var(--text3)}
+.vt-count { font-family:var(--mono); font-size:11px; color:var(--text2); background:var(--surface3); padding:2px 7px; border-radius:10px; font-weight:500; }
+.priority-row { display:flex; gap:5px; }
+.pri-btn { flex:1; padding:7px; border-radius:var(--r); border:1px solid var(--border); background:var(--surface2); color:var(--text3); font-family:var(--mono); font-size:12px; font-weight:500; cursor:pointer; text-align:center; transition:all .12s; }
+.pri-btn:hover { border-color:var(--purple-border); color:var(--purple); background:var(--purple-lighter); }
+.pri-btn.active { background:var(--purple-light); border-color:var(--purple); color:var(--purple); box-shadow:0 0 0 1px var(--purple); }
+.stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.stat-card { background:var(--surface2); border:1px solid var(--border); border-radius:var(--r); padding:10px 12px; }
+.stat-label { font-size:10px; color:var(--text3); font-family:var(--mono); text-transform:uppercase; letter-spacing:.07em; margin-bottom:3px; }
+.stat-val { font-family:var(--mono); font-size:24px; font-weight:500; line-height:1; letter-spacing:-.03em; }
+.stat-val.pass{color:var(--green)} .stat-val.cond{color:var(--amber)} .stat-val.fail{color:var(--red)} .stat-val.na{color:var(--text3)}
+.divider { height:1px; background:var(--border); }
 
-  /* Tolerance — dynamically built */
-  .tol-display { font-family: var(--mono); font-size: 21px; font-weight: 500; color: var(--purple); letter-spacing: -0.02em; margin: 2px 0 6px; }
-  .tol-display span { font-size: 12px; color: var(--text3); font-weight: 400; }
-  .tol-track { display: flex; flex-wrap: wrap; gap: 3px; }
-  .tol-btn { flex: 1; min-width: 36px; background: var(--surface2); border: 1px solid var(--border); border-radius: 5px; color: var(--text3); font-family: var(--mono); font-size: 9px; font-weight: 500; padding: 6px 2px; cursor: pointer; text-align: center; transition: all 0.12s; }
-  .tol-btn:hover { border-color: var(--purple-border); color: var(--purple-mid); background: var(--purple-lighter); }
-  .tol-btn.active { background: var(--purple-light); border-color: var(--purple); color: var(--purple); box-shadow: 0 0 0 1px var(--purple); }
+/* ── CONTENT ── */
+.content { flex:1; overflow:hidden; display:flex; flex-direction:column; }
+.topbar { padding:13px 22px; background:var(--surface); border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
+.search-wrap { flex:1; position:relative; max-width:320px; }
+.search-icon { position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--text3); pointer-events:none; }
+.search-input { width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:var(--r); color:var(--text); font-family:var(--sans); font-size:13px; padding:7px 12px 7px 32px; outline:none; transition:border-color .12s,box-shadow .12s; }
+.search-input::placeholder { color:var(--text3); }
+.search-input:focus { border-color:var(--purple); box-shadow:0 0 0 3px rgba(108,71,255,.1); background:var(--surface); }
+.result-count { font-family:var(--mono); font-size:11.5px; color:var(--text3); margin-left:auto; white-space:nowrap; }
 
-  /* Verdict */
-  .verdict-filters { display: flex; flex-direction: column; gap: 5px; }
-  .verdict-toggle { display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; border-radius: var(--r); border: 1px solid var(--border); background: var(--surface2); cursor: pointer; transition: all 0.12s; user-select: none; }
-  .verdict-toggle:hover { border-color: var(--border2); }
-  .verdict-toggle.active-pass { background: var(--green-dim); border-color: var(--green-bdr); }
-  .verdict-toggle.active-cond { background: var(--amber-dim); border-color: var(--amber-bdr); }
-  .verdict-toggle.active-fail { background: var(--red-dim);   border-color: var(--red-bdr); }
-  .verdict-toggle.active-na   { background: var(--gray-dim);  border-color: var(--gray-bdr); }
-  .vt-left { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--text); }
-  .vt-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .dot-pass { background: var(--green); } .dot-cond { background: var(--amber); }
-  .dot-fail { background: var(--red); }  .dot-na   { background: var(--text3); }
-  .vt-count { font-family: var(--mono); font-size: 11px; color: var(--text2); background: var(--surface3); padding: 2px 7px; border-radius: 10px; font-weight: 500; }
+/* Table */
+.table-container { flex:1; overflow-y:auto; padding:18px 22px; }
+.table-wrap { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--shadow); }
+table { width:100%; border-collapse:collapse; }
+thead tr { background:var(--surface2); }
+th { padding:11px 14px; text-align:left; font-family:var(--mono); font-size:9.5px; font-weight:500; letter-spacing:.09em; text-transform:uppercase; color:var(--text3); border-bottom:1px solid var(--border); white-space:nowrap; cursor:pointer; user-select:none; transition:color .1s; }
+th:hover { color:var(--purple); }
+th.sort-active { color:var(--purple); }
+.sort-icon { margin-left:3px; font-size:9px; opacity:.5; }
+th.sort-active .sort-icon { opacity:1; }
+tbody tr { border-bottom:1px solid var(--border); transition:background .08s; }
+tbody tr:hover { background:var(--purple-lighter); }
+tbody tr:last-child { border-bottom:none; }
+td { padding:10px 14px; vertical-align:middle; }
+.metric-name { font-weight:500; color:var(--text); font-size:13px; }
+.metric-id { font-family:var(--mono); font-size:10px; color:var(--text3); margin-top:2px; }
+.pri-tag { display:inline-block; font-family:var(--mono); font-size:10px; font-weight:500; padding:2px 8px; border-radius:5px; }
+.tag-p0 { background:var(--purple-light); color:var(--purple); border:1px solid var(--purple-border); }
+.tag-p1 { background:var(--surface3); color:var(--text2); border:1px solid var(--border2); }
+.min-val { font-family:var(--mono); font-size:13px; color:var(--text2); font-weight:500; }
+.min-na { color:var(--text3); font-size:13px; }
+.actual-val { font-family:var(--mono); font-size:13.5px; font-weight:500; }
+.actual-pass{color:var(--green)} .actual-cond{color:var(--amber)} .actual-fail{color:var(--red)} .actual-na{color:var(--text3)}
+.progress-wrap { display:flex; align-items:center; gap:10px; }
+.progress-bar { flex:1; height:5px; background:var(--surface3); border-radius:3px; overflow:hidden; max-width:80px; }
+.progress-fill { height:100%; border-radius:3px; transition:width .3s ease; }
+.fill-pass{background:var(--green)} .fill-cond{background:var(--amber)} .fill-fail{background:var(--red)} .fill-na{background:var(--text3)}
+.verdict-badge { display:inline-flex; align-items:center; font-family:var(--mono); font-size:10.5px; font-weight:500; padding:3px 10px; border-radius:20px; white-space:nowrap; border:1px solid transparent; }
+.badge-pass{background:var(--green-dim);color:var(--green);border-color:var(--green-bdr)}
+.badge-cond{background:var(--amber-dim);color:var(--amber);border-color:var(--amber-bdr)}
+.badge-fail{background:var(--red-dim);color:var(--red);border-color:var(--red-bdr)}
+.badge-na{background:var(--gray-dim);color:var(--text2);border-color:var(--gray-bdr)}
+.gap-val { font-family:var(--mono); font-size:12.5px; font-weight:500; }
+.gap-pos{color:var(--green)} .gap-neg-slight{color:var(--amber)} .gap-neg{color:var(--red)} .gap-na{color:var(--text3)}
+.row-actions { display:flex; gap:4px; }
+.row-btn { width:26px; height:26px; border-radius:5px; border:1px solid var(--border); background:var(--surface2); color:var(--text3); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .12s; flex-shrink:0; }
+.row-btn:hover.edit-btn { border-color:var(--purple-border); color:var(--purple); background:var(--purple-lighter); }
+.row-btn:hover.del-btn { border-color:var(--red-bdr); color:var(--red); background:var(--red-dim); }
 
-  /* Priority */
-  .priority-row { display: flex; gap: 5px; }
-  .pri-btn { flex: 1; padding: 7px; border-radius: var(--r); border: 1px solid var(--border); background: var(--surface2); color: var(--text3); font-family: var(--mono); font-size: 12px; font-weight: 500; cursor: pointer; text-align: center; transition: all 0.12s; }
-  .pri-btn:hover { border-color: var(--purple-border); color: var(--purple); background: var(--purple-lighter); }
-  .pri-btn.active { background: var(--purple-light); border-color: var(--purple); color: var(--purple); box-shadow: 0 0 0 1px var(--purple); }
+/* ── MODAL ── */
+.modal-overlay { position:fixed; inset:0; background:rgba(28,24,48,.45); z-index:500; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:opacity .2s; }
+.modal-overlay.open { opacity:1; pointer-events:all; }
+.modal { background:var(--surface); border-radius:var(--r-lg); box-shadow:var(--shadow-lg); width:620px; max-width:95vw; max-height:90vh; display:flex; flex-direction:column; overflow:hidden; transform:translateY(12px); transition:transform .2s; }
+.modal-overlay.open .modal { transform:translateY(0); }
+.modal-header { padding:20px 24px 16px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+.modal-title { font-size:15px; font-weight:600; color:var(--text); }
+.modal-close { width:28px; height:28px; border-radius:6px; border:1px solid var(--border); background:var(--surface2); color:var(--text3); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:16px; transition:all .12s; }
+.modal-close:hover { background:var(--red-dim); color:var(--red); border-color:var(--red-bdr); }
+.modal-body { padding:20px 24px; overflow-y:auto; display:flex; flex-direction:column; gap:16px; }
+.modal-footer { padding:16px 24px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:8px; flex-shrink:0; }
 
-  /* Stats */
-  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .stat-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); padding: 10px 12px; }
-  .stat-label { font-size: 10px; color: var(--text3); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px; }
-  .stat-val { font-family: var(--mono); font-size: 24px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
-  .stat-val.pass { color: var(--green); } .stat-val.cond { color: var(--amber); }
-  .stat-val.fail { color: var(--red); }  .stat-val.na   { color: var(--text3); }
+/* Form elements */
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.form-row.triple { grid-template-columns:1fr 1fr 1fr; }
+.form-group { display:flex; flex-direction:column; gap:5px; }
+.form-group.full { grid-column:1/-1; }
+.form-label { font-family:var(--mono); font-size:10px; font-weight:500; color:var(--text3); text-transform:uppercase; letter-spacing:.08em; }
+.form-input, .form-select { background:var(--surface2); border:1px solid var(--border); border-radius:var(--r); color:var(--text); font-family:var(--sans); font-size:13px; padding:8px 11px; outline:none; transition:border-color .12s,box-shadow .12s; width:100%; }
+.form-input:focus, .form-select:focus { border-color:var(--purple); box-shadow:0 0 0 3px rgba(108,71,255,.1); background:var(--surface); }
+.form-input::placeholder { color:var(--text3); }
+.form-hint { font-size:11px; color:var(--text3); }
 
-  /* Schema pill */
-  .schema-info { background: var(--purple-lighter); border: 1px solid var(--purple-border); border-radius: var(--r); padding: 8px 10px; }
-  .schema-info .si-label { font-family: var(--mono); font-size: 9.5px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-  .schema-cols { display: flex; flex-wrap: wrap; gap: 4px; }
-  .schema-col { font-family: var(--mono); font-size: 10px; background: var(--purple-light); color: var(--purple); border: 1px solid var(--purple-border); padding: 2px 7px; border-radius: 10px; }
-  .schema-col.active-col { background: var(--purple); color: #fff; border-color: var(--purple); }
+/* Tolerance values grid inside modal */
+.tol-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:8px; }
+.tol-field { display:flex; flex-direction:column; gap:4px; }
+.tol-field-label { font-family:var(--mono); font-size:10px; color:var(--text2); font-weight:500; display:flex; align-items:center; justify-content:space-between; }
+.tol-field-label .tol-del { font-size:10px; color:var(--text3); cursor:pointer; padding:1px 4px; border-radius:3px; transition:all .12s; }
+.tol-field-label .tol-del:hover { color:var(--red); background:var(--red-dim); }
 
-  .divider { height: 1px; background: var(--border); }
+/* Column manager */
+.col-list { display:flex; flex-direction:column; gap:6px; }
+.col-item { display:flex; align-items:center; gap:8px; background:var(--surface2); border:1px solid var(--border); border-radius:var(--r); padding:8px 12px; }
+.col-item-name { font-family:var(--mono); font-size:12px; color:var(--text); flex:1; }
+.col-item-type { font-size:10px; color:var(--text3); font-family:var(--mono); }
+.col-del-btn { width:22px; height:22px; border-radius:4px; border:1px solid var(--border); background:transparent; color:var(--text3); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .12s; flex-shrink:0; }
+.col-del-btn:hover { border-color:var(--red-bdr); color:var(--red); background:var(--red-dim); }
+.add-col-row { display:flex; gap:8px; align-items:flex-end; }
+.add-col-row .form-input { flex:1; }
 
-  /* CONTENT */
-  .content { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
-  .topbar { padding: 13px 22px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
-  .search-wrap { flex: 1; position: relative; max-width: 340px; }
-  .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text3); pointer-events: none; }
-  .search-input { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); color: var(--text); font-family: var(--sans); font-size: 13px; padding: 7px 12px 7px 32px; outline: none; transition: border-color 0.12s, box-shadow 0.12s; }
-  .search-input::placeholder { color: var(--text3); }
-  .search-input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(108,71,255,0.1); background: var(--surface); }
-  .result-count { font-family: var(--mono); font-size: 11.5px; color: var(--text3); margin-left: auto; white-space: nowrap; }
+/* Confirm dialog */
+.confirm-overlay { position:fixed; inset:0; background:rgba(28,24,48,.5); z-index:600; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:opacity .15s; }
+.confirm-overlay.open { opacity:1; pointer-events:all; }
+.confirm-box { background:var(--surface); border-radius:var(--r-lg); box-shadow:var(--shadow-lg); padding:24px; width:360px; max-width:90vw; }
+.confirm-title { font-size:15px; font-weight:600; margin-bottom:8px; color:var(--text); }
+.confirm-msg { font-size:13px; color:var(--text2); margin-bottom:20px; line-height:1.6; }
+.confirm-actions { display:flex; gap:8px; justify-content:flex-end; }
+.btn { font-family:var(--sans); font-size:13px; font-weight:500; padding:7px 16px; border-radius:var(--r); border:1px solid var(--border); cursor:pointer; transition:all .12s; }
+.btn-ghost { background:var(--surface2); color:var(--text2); }
+.btn-ghost:hover { border-color:var(--border2); color:var(--text); }
+.btn-purple { background:var(--purple); color:#fff; border-color:var(--purple); }
+.btn-purple:hover { background:var(--purple-mid); }
+.btn-red { background:var(--red); color:#fff; border-color:var(--red); }
+.btn-red:hover { background:#b82d3a; }
 
-  /* Table */
-  .table-container { flex: 1; overflow-y: auto; padding: 18px 22px; }
-  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); }
-  table { width: 100%; border-collapse: collapse; }
-  thead tr { background: var(--surface2); }
-  th { padding: 11px 14px; text-align: left; font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text3); border-bottom: 1px solid var(--border); white-space: nowrap; cursor: pointer; user-select: none; transition: color 0.1s; }
-  th:hover { color: var(--purple); }
-  .sort-icon { margin-left: 3px; font-size: 9px; opacity: 0.5; }
-  th.sort-active { color: var(--purple); }
-  th.sort-active .sort-icon { opacity: 1; }
-  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.08s; }
-  tbody tr:hover { background: var(--purple-lighter); }
-  tbody tr:last-child { border-bottom: none; }
-  td { padding: 10px 14px; vertical-align: middle; }
+/* Toast */
+.toast { position:fixed; bottom:24px; right:24px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow); border-radius:var(--r); padding:10px 16px; font-family:var(--mono); font-size:12px; color:var(--text2); display:flex; align-items:center; gap:8px; opacity:0; transform:translateY(8px); transition:all .25s; pointer-events:none; z-index:700; }
+.toast.show { opacity:1; transform:translateY(0); }
+.toast .t-dot { width:7px; height:7px; border-radius:50%; background:var(--purple); flex-shrink:0; }
 
-  .metric-name { font-weight: 500; color: var(--text); font-size: 13px; }
-  .metric-id { font-family: var(--mono); font-size: 10px; color: var(--text3); margin-top: 2px; }
-  .pri-tag { display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 5px; }
-  .tag-p0 { background: var(--purple-light); color: var(--purple); border: 1px solid var(--purple-border); }
-  .tag-p1 { background: var(--surface3); color: var(--text2); border: 1px solid var(--border2); }
-
-  .min-val { font-family: var(--mono); font-size: 13px; color: var(--text2); font-weight: 500; }
-  .min-na  { color: var(--text3); font-size: 13px; }
-
-  .actual-val { font-family: var(--mono); font-size: 13.5px; font-weight: 500; }
-  .actual-pass { color: var(--green); } .actual-cond { color: var(--amber); }
-  .actual-fail { color: var(--red); }  .actual-na { color: var(--text3); }
-
-  .progress-wrap { display: flex; align-items: center; gap: 10px; }
-  .progress-bar { flex: 1; height: 5px; background: var(--surface3); border-radius: 3px; overflow: hidden; max-width: 80px; }
-  .progress-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
-  .fill-pass { background: var(--green); } .fill-cond { background: var(--amber); }
-  .fill-fail { background: var(--red); }  .fill-na { background: var(--text3); }
-
-  .verdict-badge { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 10.5px; font-weight: 500; padding: 3px 10px; border-radius: 20px; white-space: nowrap; border: 1px solid transparent; }
-  .badge-pass { background: var(--green-dim); color: var(--green); border-color: var(--green-bdr); }
-  .badge-cond { background: var(--amber-dim); color: var(--amber); border-color: var(--amber-bdr); }
-  .badge-fail { background: var(--red-dim);   color: var(--red);   border-color: var(--red-bdr); }
-  .badge-na   { background: var(--gray-dim);  color: var(--text2); border-color: var(--gray-bdr); }
-
-  .gap-val { font-family: var(--mono); font-size: 12.5px; font-weight: 500; }
-  .gap-pos { color: var(--green); } .gap-neg-slight { color: var(--amber); }
-  .gap-neg { color: var(--red); }  .gap-na { color: var(--text3); }
-
-  /* toast */
-  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: var(--r); padding: 10px 16px; font-family: var(--mono); font-size: 12px; color: var(--text2); display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(8px); transition: all 0.25s; pointer-events: none; z-index: 200; }
-  .toast.show { opacity: 1; transform: translateY(0); }
-  .toast .t-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple); flex-shrink: 0; }
-
-  .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 20px; color: var(--text3); gap: 12px; }
-  .empty-state svg { width: 36px; height: 36px; opacity: 0.35; }
-  .empty-state p { font-family: var(--mono); font-size: 13px; }
-  .error-banner { margin: 16px 22px; padding: 10px 14px; background: var(--amber-dim); border: 1px solid var(--amber-bdr); border-radius: var(--r); font-family: var(--mono); font-size: 12px; color: var(--amber); }
-
-  ::-webkit-scrollbar { width: 5px; height: 5px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--purple-border); }
-
-  .loading { display: flex; align-items: center; justify-content: center; height: 200px; gap: 10px; font-family: var(--mono); font-size: 13px; color: var(--text3); }
-  .spinner { width: 18px; height: 18px; border: 2px solid var(--border2); border-top-color: var(--purple); border-radius: 50%; animation: spin 0.7s linear infinite; }
+.empty-state { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:80px 20px; color:var(--text3); gap:12px; }
+.empty-state svg { width:36px; height:36px; opacity:.35; }
+.empty-state p { font-family:var(--mono); font-size:13px; }
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border2); border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background:var(--purple-border); }
 </style>
 </head>
 <body>
 
+<!-- HEADER -->
 <header class="header">
   <div class="header-left">
-    <div class="logo">
-      <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm13 2a3 3 0 100 6 3 3 0 000-6z"/></svg>
-    </div>
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm13 2a3 3 0 100 6 3 3 0 000-6z"/></svg></div>
     <div>
       <h1>Auto vs HITL — Accuracy Report</h1>
       <div class="header-sub" id="sheet-meta">Dream Play · loading…</div>
     </div>
   </div>
   <div class="header-right">
-    <span class="countdown" id="countdown"></span>
-    <button class="refresh-btn" id="refresh-btn" onclick="manualRefresh()">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
-      Refresh
+    <button class="hbtn" onclick="openColManager()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+      Manage columns
     </button>
-    <div class="data-badge"><span class="dot" id="status-dot"></span><span id="data-status">Connecting…</span></div>
+    <button class="hbtn primary" onclick="openRowModal(null)">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+      Add metric
+    </button>
+    <div class="data-badge"><span class="dot"></span><span id="data-status">Embedded</span></div>
   </div>
 </header>
 
 <div class="main">
+  <!-- SIDEBAR -->
   <aside class="sidebar">
-
     <div class="filter-section">
       <div class="filter-label">Summary</div>
       <div class="stats-grid">
@@ -225,29 +232,13 @@
         <div class="stat-card"><div class="stat-label">No Target</div><div class="stat-val na" id="s-na">—</div></div>
       </div>
     </div>
-
     <div class="divider"></div>
-
     <div class="filter-section">
       <div class="filter-label">Accuracy Tolerance</div>
-      <div class="tol-display" id="tol-display">— <span>loading…</span></div>
-      <div class="tol-track" id="tol-track">
-        <!-- dynamically populated from sheet columns -->
-      </div>
+      <div class="tol-display" id="tol-display">±5% <span>tolerance</span></div>
+      <div class="tol-track" id="tol-track"></div>
     </div>
-
     <div class="divider"></div>
-
-    <div class="filter-section">
-      <div class="filter-label">Detected Columns</div>
-      <div class="schema-info">
-        <div class="si-label">Tolerance columns from sheet</div>
-        <div class="schema-cols" id="schema-cols"><span style="font-family:var(--mono);font-size:11px;color:var(--text3)">loading…</span></div>
-      </div>
-    </div>
-
-    <div class="divider"></div>
-
     <div class="filter-section">
       <div class="filter-label">Verdict</div>
       <div class="verdict-filters">
@@ -257,9 +248,7 @@
         <div class="verdict-toggle" id="vt-na" onclick="toggleVerdict('na')"><div class="vt-left"><div class="vt-dot dot-na"></div>No Target Set</div><div class="vt-count" id="vc-na">0</div></div>
       </div>
     </div>
-
     <div class="divider"></div>
-
     <div class="filter-section">
       <div class="filter-label">Priority</div>
       <div class="priority-row">
@@ -268,9 +257,9 @@
         <button class="pri-btn" data-pri="P1" onclick="setPri('P1')">P1</button>
       </div>
     </div>
-
   </aside>
 
+  <!-- CONTENT -->
   <div class="content">
     <div class="topbar">
       <div class="search-wrap">
@@ -279,316 +268,273 @@
       </div>
       <div class="result-count" id="result-count">— metrics</div>
     </div>
-    <div id="error-area"></div>
     <div class="table-container">
-      <div class="table-wrap">
-        <div id="table-area">
-          <div class="loading"><div class="spinner"></div>Fetching from Google Sheets…</div>
-        </div>
-      </div>
+      <div class="table-wrap"><div id="table-area"><div style="display:flex;align-items:center;justify-content:center;height:200px;gap:10px;font-family:var(--mono);font-size:13px;color:var(--text3)"><div style="width:18px;height:18px;border:2px solid var(--border2);border-top-color:var(--purple);border-radius:50%;animation:spin .7s linear infinite"></div>Loading…</div></div></div>
     </div>
   </div>
 </div>
 
+<!-- ADD / EDIT ROW MODAL -->
+<div class="modal-overlay" id="row-modal-overlay" onclick="closeRowModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title" id="row-modal-title">Add metric</div>
+      <button class="modal-close" onclick="closeRowModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group full">
+          <div class="form-label">Metric name in report</div>
+          <input class="form-input" id="f-name" placeholder="e.g. Forehand volley — total">
+        </div>
+      </div>
+      <div class="form-row triple">
+        <div class="form-group">
+          <div class="form-label">DS Metric ID</div>
+          <input class="form-input" id="f-id" placeholder="e.g. player_fh_volley">
+        </div>
+        <div class="form-group">
+          <div class="form-label">Priority</div>
+          <select class="form-select" id="f-pri">
+            <option value="P0">P0 — Critical</option>
+            <option value="P1">P1 — Standard</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <div class="form-label">Min expected accuracy %</div>
+          <input class="form-input" id="f-min" placeholder="e.g. 85" type="number" min="0" max="100">
+          <div class="form-hint">Leave blank = No target</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="form-label">Tolerance column values (%)</div>
+        <div class="form-hint" style="margin-bottom:8px">Enter the % of videos within each tolerance band vs HITL baseline</div>
+        <div class="tol-grid" id="tol-inputs"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeRowModal()">Cancel</button>
+      <button class="btn btn-purple" onclick="saveRow()">Save metric</button>
+    </div>
+  </div>
+</div>
+
+<!-- COLUMN MANAGER MODAL -->
+<div class="modal-overlay" id="col-modal-overlay" onclick="closeColModal(event)">
+  <div class="modal" onclick="event.stopPropagation()" style="width:480px">
+    <div class="modal-header">
+      <div class="modal-title">Manage tolerance columns</div>
+      <button class="modal-close" onclick="closeColModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-hint" style="margin-bottom:4px">These are the "Within X%" columns. Adding or removing a column updates all metrics.</div>
+      <div class="col-list" id="col-list"></div>
+      <div class="divider" style="margin:8px 0"></div>
+      <div class="form-label" style="margin-bottom:8px">Add new tolerance column</div>
+      <div class="add-col-row">
+        <div class="form-group" style="flex:1">
+          <input class="form-input" id="new-col-label" placeholder='e.g. "Within 40%" or "±40%"'>
+        </div>
+        <button class="btn btn-purple" onclick="addColumn()" style="flex-shrink:0;height:36px">Add column</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeColModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DIALOG -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-title" id="confirm-title">Are you sure?</div>
+    <div class="confirm-msg" id="confirm-msg"></div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" onclick="closeConfirm(false)">Cancel</button>
+      <button class="btn btn-red" id="confirm-ok" onclick="closeConfirm(true)">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
 <div class="toast" id="toast"><span class="t-dot"></span><span id="toast-msg"></span></div>
 
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+
 <script>
-/* ─────────────────────────────────────────────
-   CONFIG — only thing you ever need to change
-───────────────────────────────────────────── */
-const SHEET_ID   = '1aA_0eR32mJov8bw77HvVTs7yqxCpyqEJeTINlVxegGg';
-const SHEET_NAME = 'report metrcis accuracy';
-const REFRESH_INTERVAL_MS = 60000; // auto-refresh every 60 seconds
+/* ═══════════════════════════════════════════
+   DEFAULT DATA — full dataset embedded
+═══════════════════════════════════════════ */
+const DEFAULT_COLS = [
+  {key:'exact', label:'Exact'},
+  {key:'1',     label:'±1%'},
+  {key:'3',     label:'±3%'},
+  {key:'5',     label:'±5%'},
+  {key:'10',    label:'±10%'},
+  {key:'20',    label:'±20%'},
+  {key:'30',    label:'±30%'},
+];
 
-/* ─────────────────────────────────────────────
-   SCHEMA — fully discovered from the sheet.
-   We only assume these fixed columns by index:
-     0: Metric Name in Report
-     1: Priority
-     2: Min Expected Accuracy
-     3: DS Metric ID
-     4+: tolerance columns (auto-detected by header)
-───────────────────────────────────────────── */
-const FIXED_COLS = { NAME:0, PRIORITY:1, MIN_ACCURACY:2, DS_ID:3, TOL_START:4 };
+const DEFAULT_ROWS = [
+  {id:'r1', name:'Dream Play Rating',pri:'P0',min:90,dsId:'skillscore',vals:{exact:0,'1':7,'3':19,'5':33,'10':62,'20':92,'30':100}},
+  {id:'r2', name:'Tech',pri:'P0',min:80,dsId:'technical',vals:{exact:0,'1':5,'3':12,'5':23,'10':43,'20':74,'30':91}},
+  {id:'r3', name:'Tact',pri:'P0',min:80,dsId:'tactical',vals:{exact:0,'1':4,'3':8,'5':13,'10':23,'20':46,'30':62}},
+  {id:'r4', name:'Phy',pri:'P0',min:80,dsId:'physical',vals:{exact:0,'1':8,'3':25,'5':36,'10':62,'20':85,'30':93}},
+  {id:'r5', name:'Total Shots by a player',pri:'P0',min:80,dsId:'player_total_shots',vals:{exact:3,'1':7,'3':19,'5':31,'10':54,'20':79,'30':90}},
+  {id:'r6', name:'Winner shots by a player',pri:'P0',min:85,dsId:'player_total_shots_wins_pct',vals:{exact:2,'1':12,'3':30,'5':45,'10':70,'20':95,'30':100}},
+  {id:'r7', name:'Returns by a player',pri:'P1',min:75,dsId:'player_total_shots_returns_pct',vals:{exact:0,'1':10,'3':30,'5':45,'10':72,'20':95,'30':99}},
+  {id:'r8', name:'Forced Err. by a player',pri:'P0',min:80,dsId:'player_total_shots_forcederrors_pct',vals:{exact:59,'1':60,'3':73,'5':80,'10':94,'20':100,'30':100}},
+  {id:'r9', name:'Unforced Err. by a player',pri:'P1',min:75,dsId:'player_total_shots_unforcederrors_pct',vals:{exact:1,'1':7,'3':22,'5':35,'10':66,'20':94,'30':99}},
+  {id:'r10',name:'FH volley — total',pri:'P0',min:85,dsId:'player_forehand_volley',vals:{exact:8,'1':14,'3':28,'5':41,'10':65,'20':88,'30':98}},
+  {id:'r11',name:'FH volley — winners',pri:'P0',min:85,dsId:'player_forehand_volley_wins',vals:{exact:60,'1':83,'3':96,'5':99,'10':100,'20':100,'30':100}},
+  {id:'r12',name:'FH volley — returns',pri:'P1',min:75,dsId:'player_forehand_volley_returns',vals:{exact:10,'1':20,'3':37,'5':51,'10':73,'20':93,'30':98}},
+  {id:'r13',name:'FH volley — Forced Error',pri:'P0',min:85,dsId:'player_forehand_volley_forcederrors',vals:{exact:91,'1':96,'3':99,'5':100,'10':100,'20':100,'30':100}},
+  {id:'r14',name:'FH volley — Unforced Error',pri:'P0',min:75,dsId:'player_forehand_volley_unforcederrors',vals:{exact:45,'1':70,'3':91,'5':98,'10':100,'20':100,'30':100}},
+  {id:'r15',name:'BH volley — total',pri:'P0',min:85,dsId:'player_backhand_volley',vals:{exact:12,'1':25,'3':47,'5':62,'10':83,'20':97,'30':100}},
+  {id:'r16',name:'BH volley — winners',pri:'P0',min:85,dsId:'player_backhand_volley_wins',vals:{exact:76,'1':93,'3':100,'5':100,'10':100,'20':100,'30':100}},
+  {id:'r17',name:'BH volley — returns',pri:'P1',min:75,dsId:'player_backhand_volley_returns',vals:{exact:18,'1':31,'3':57,'5':70,'10':88,'20':98,'30':100}},
+  {id:'r18',name:'BH volley — Forced Error',pri:'P0',min:85,dsId:'player_backhand_volley_forcederrors',vals:{exact:92,'1':98,'3':100,'5':100,'10':100,'20':100,'30':100}},
+  {id:'r19',name:'BH volley — Unforced Error',pri:'P0',min:75,dsId:'player_backhand_volley_unforcederrors',vals:{exact:57,'1':82,'3':97,'5':100,'10':100,'20':100,'30':100}},
+  {id:'r20',name:'FH lobs — total',pri:'P0',min:85,dsId:'player_forehand_lob',vals:{exact:8,'1':17,'3':33,'5':50,'10':73,'20':91,'30':97}},
+  {id:'r21',name:'FH lobs — winners',pri:'P0',min:85,dsId:'player_forehand_lob_wins',vals:{exact:80,'1':95,'3':99,'5':100,'10':100,'20':100,'30':100}},
+  {id:'r22',name:'FH lobs — returns',pri:'P1',min:75,dsId:'player_forehand_lob_returns',vals:{exact:10,'1':21,'3':39,'5':55,'10':77,'20':93,'30':98}},
+  {id:'r23',name:'FH lobs — Forced Error',pri:'P0',min:85,dsId:'player_forehand_lob_forcederrors',vals:{exact:87,'1':96,'3':100,'5':100,'10':100,'20':100,'30':100}},
+  {id:'r24',name:'FH lobs — Unforced Error',pri:'P1',min:75,dsId:'player_forehand_lob_unforcederrors',vals:{exact:50,'1':78,'3':94,'5':98,'10':100,'20':100,'30':100}},
+  {id:'r25',name:'BH lobs — total',pri:'P0',min:85,dsId:'player_backhand_lob',vals:{exact:16,'1':25,'3':44,'5':55,'10':73,'20':91,'30':96}},
+  {id:'r26',name:'BH lobs — winners',pri:'P0',min:85,dsId:'player_backhand_lob_wins',vals:{exact:85,'1':96,'3':99,'5':100,'10':100,'20':100,'30':100}},
+  {id:'r27',name:'BH lobs — returns',pri:'P1',min:75,dsId:'player_backhand_lob_returns',vals:{exact:19,'1':30,'3':48,'5':58,'10':77,'20':93,'30':98}},
+  {id:'r28',name:'BH lobs — Forced Error',pri:'P0',min:85,dsId:'player_backhand_lob_forcederrors',vals:{exact:89,'1':94,'3':99,'5':99,'10':100,'20':100,'30':100}},
+  {id:'r29',name:'BH lobs — Unforced Error',pri:'P1',min:75,dsId:'player_backhand_lob_unforcederrors',vals:{exact:62,'1':85,'3':95,'5':98,'10':99,'20':100,'30':100}},
+  {id:'r30',name:'FH Groundstroke — total',pri:'P0',min:85,dsId:'player_forehand_groundstroke',vals:{exact:3,'1':9,'3':20,'5':29,'10':54,'20':79,'30':92}},
+  {id:'r31',name:'FH Groundstroke — winners',pri:'P0',min:85,dsId:'player_forehand_groundstroke_wins',vals:{exact:42,'1':76,'3':94,'5':99,'10':100,'20':100,'30':100}},
+  {id:'r32',name:'FH Groundstroke — returns',pri:'P1',min:75,dsId:'player_forehand_groundstroke_returns',vals:{exact:5,'1':13,'3':27,'5':40,'10':64,'20':89,'30':96}},
+  {id:'r33',name:'FH Groundstroke — Forced Error',pri:'P0',min:85,dsId:'player_forehand_groundstroke_forcederrors',vals:{exact:73,'1':88,'3':96,'5':98,'10':100,'20':100,'30':100}},
+  {id:'r34',name:'FH Groundstroke — Unforced Error',pri:'P1',min:75,dsId:'player_forehand_groundstroke_unforcederrors',vals:{exact:20,'1':44,'3':72,'5':85,'10':99,'20':100,'30':100}},
+  {id:'r35',name:'BH Groundstroke — total',pri:'P0',min:85,dsId:'player_backhand_groundstroke',vals:{exact:4,'1':11,'3':26,'5':37,'10':66,'20':90,'30':97}},
+  {id:'r36',name:'BH Groundstroke — winners',pri:'P0',min:85,dsId:'player_backhand_groundstroke_wins',vals:{exact:74,'1':91,'3':99,'5':100,'10':100,'20':100,'30':100}},
+  {id:'r37',name:'BH Groundstroke — returns',pri:'P1',min:75,dsId:'player_backhand_groundstroke_returns',vals:{exact:9,'1':20,'3':37,'5':50,'10':78,'20':96,'30':98}},
+  {id:'r38',name:'BH Groundstroke — Forced Error',pri:'P0',min:85,dsId:'player_backhand_groundstroke_forcederrors',vals:{exact:81,'1':91,'3':97,'5':99,'10':100,'20':100,'30':100}},
+  {id:'r39',name:'BH Groundstroke — Unforced Error',pri:'P1',min:75,dsId:'player_backhand_groundstroke_unforcederrors',vals:{exact:31,'1':60,'3':89,'5':95,'10':100,'20':100,'30':100}},
+  {id:'r40',name:'Served',pri:'P1',min:80,dsId:'player_total_serves',vals:{exact:3,'1':7,'3':17,'5':27,'10':51,'20':83,'30':96}},
+  {id:'r41',name:'1st Serve',pri:'P1',min:80,dsId:'player_first_serve_pct',vals:{exact:6,'1':8,'3':12,'5':20,'10':34,'20':67,'30':81}},
+  {id:'r42',name:'Serve Winners',pri:'P1',min:90,dsId:'player_total_serve_wins',vals:{exact:50,'1':77,'3':94,'5':98,'10':100,'20':100,'30':100}},
+  {id:'r43',name:'Serve Double Faults',pri:'P1',min:80,dsId:'player_double_faults',vals:{exact:86,'1':97,'3':100,'5':100,'10':100,'20':100,'30':100}},
+  {id:'r44',name:'Received',pri:'P1',min:80,dsId:'player_total_serve_received',vals:{exact:6,'1':20,'3':38,'5':55,'10':80,'20':95,'30':99}},
+  {id:'r45',name:'Received Winners',pri:'P1',min:85,dsId:'player_total_serve_received_wins',vals:{exact:39,'1':71,'3':89,'5':96,'10':99,'20':100,'30':100}},
+  {id:'r46',name:'Received Forced Err.',pri:'P1',min:80,dsId:'player_total_serve_received_forcederrors',vals:{exact:83,'1':91,'3':96,'5':98,'10':100,'20':100,'30':100}},
+  {id:'r47',name:'Received Unforced Err.',pri:'P1',min:80,dsId:'player_total_serve_received_unforcederrors',vals:{exact:18,'1':50,'3':86,'5':95,'10':99,'20':100,'30':100}},
+  {id:'r48',name:'Time on attack — user',pri:'P0',min:null,dsId:'player_near_net_pct',vals:{exact:0,'1':20,'3':48,'5':62,'10':77,'20':94,'30':99}},
+  {id:'r49',name:'Time on attack — partner',pri:'P0',min:null,dsId:'teammate_near_net_pct',vals:{exact:0,'1':20,'3':48,'5':62,'10':77,'20':94,'30':99}},
+  {id:'r50',name:'Time on attack together',pri:'P0',min:null,dsId:'team_near_net_pct',vals:{exact:13,'1':62,'3':88,'5':94,'10':98,'20':100,'30':100}},
+  {id:'r51',name:'Time on defence — user',pri:'P0',min:null,dsId:'player_back_court_pct',vals:{exact:0,'1':6,'3':23,'5':43,'10':73,'20':90,'30':97}},
+  {id:'r52',name:'Time on defence — partner',pri:'P0',min:null,dsId:'teammate_back_court_pct',vals:{exact:0,'1':6,'3':23,'5':43,'10':73,'20':90,'30':97}},
+  {id:'r53',name:'Time on transition — user',pri:'P1',min:null,dsId:'player_mid_court_pct',vals:{exact:0,'1':8,'3':24,'5':46,'10':73,'20':92,'30':98}},
+  {id:'r54',name:'Time on transition — partner',pri:'P1',min:null,dsId:'teammate_mid_court_pct',vals:{exact:0,'1':8,'3':24,'5':46,'10':73,'20':92,'30':98}},
+  {id:'r55',name:'Winners on attack — user',pri:'P0',min:80,dsId:'player_attack_zone_wins',vals:{exact:33,'1':64,'3':90,'5':96,'10':100,'20':100,'30':100}},
+  {id:'r56',name:'Winners on attack — partner',pri:'P0',min:80,dsId:'teammate_attack_zone_wins',vals:{exact:33,'1':64,'3':90,'5':96,'10':100,'20':100,'30':100}},
+  {id:'r57',name:'Forced Err. on attack — user',pri:'P0',min:85,dsId:'player_attack_zone_forcederrors',vals:{exact:89,'1':97,'3':99,'5':100,'10':100,'20':100,'30':100}},
+  {id:'r58',name:'Forced Err. on attack — partner',pri:'P0',min:85,dsId:'teammate_attack_zone_forcederrors',vals:{exact:89,'1':97,'3':99,'5':100,'10':100,'20':100,'30':100}},
+  {id:'r59',name:'Unforced Err. on attack — user',pri:'P1',min:75,dsId:'player_attack_zone_unforcederrors',vals:{exact:37,'1':67,'3':92,'5':98,'10':100,'20':100,'30':100}},
+  {id:'r60',name:'Unforced Err. on attack — partner',pri:'P1',min:75,dsId:'teammate_attack_zone_unforcederrors',vals:{exact:37,'1':67,'3':92,'5':98,'10':100,'20':100,'30':100}},
+  {id:'r61',name:'Distance Covered — user',pri:'P0',min:null,dsId:'player_total_distance_covered',vals:{exact:1,'1':2,'3':6,'5':10,'10':17,'20':28,'30':36}},
+  {id:'r62',name:'Distance Covered — partner',pri:'P0',min:null,dsId:'teammate_total_distance_covered',vals:{exact:1,'1':2,'3':6,'5':10,'10':17,'20':28,'30':36}},
+  {id:'r63',name:'Total Rallies',pri:'P0',min:80,dsId:'match_total_rallies',vals:{exact:0,'1':2,'3':6,'5':15,'10':39,'20':76,'30':95}},
+  {id:'r64',name:'Shots in longest rally',pri:'P0',min:95,dsId:'match_longest_rally',vals:{exact:27,'1':62,'3':91,'5':95,'10':99,'20':100,'30':100}},
+  {id:'r65',name:'Avg. Length (shots)',pri:'P1',min:80,dsId:'match_average_rally_length',vals:{exact:23,'1':88,'3':100,'5':100,'10':100,'20':100,'30':100}},
+  {id:'r66',name:'Short rallies won',pri:'P0',min:85,dsId:'team_quick_rally_wins',vals:{exact:2,'1':7,'3':16,'5':26,'10':54,'20':81,'30':93}},
+  {id:'r67',name:'Long rallies won',pri:'P0',min:85,dsId:'match_long_rallies',vals:{exact:11,'1':35,'3':74,'5':88,'10':99,'20':99,'30':100}},
+  {id:'r68',name:'Total rallies won',pri:'P0',min:85,dsId:'team_total_rally_wins',vals:{exact:2,'1':8,'3':14,'5':21,'10':40,'20':73,'30':86}},
+  {id:'r69',name:'Short rallies lost',pri:'P0',min:85,dsId:'team_quick_rally_errors',vals:{exact:2,'1':7,'3':16,'5':26,'10':54,'20':81,'30':93}},
+  {id:'r70',name:'Long rallies lost',pri:'P0',min:85,dsId:'team_long_rally_errors',vals:{exact:10,'1':30,'3':56,'5':70,'10':91,'20':100,'30':100}},
+  {id:'r71',name:'Total rallies lost',pri:'P0',min:85,dsId:'team_total_rally_errors',vals:{exact:2,'1':8,'3':14,'5':21,'10':40,'20':73,'30':86}},
+];
 
-/* ─────────────────────────────────────────────
+/* ═══════════════════════════════════════════
    STATE
-───────────────────────────────────────────── */
-let state = {
-  data: [],          // parsed rows
-  tolCols: [],       // [{key, label, colIndex}] — auto-discovered
-  activeTol: null,   // key of current tolerance
-  verdicts: new Set(['pass','cond','fail','na']),
-  pri: 'all',
-  sortCol: 'verdict',
-  sortDir: 1,
-  lastUpdated: null,
-  rowCount: 0,
-};
+═══════════════════════════════════════════ */
+let DB = { rows: [], cols: [] }; // loaded from localStorage or defaults
+let state = { activeTol:'5', verdicts:new Set(['pass','cond','fail','na']), pri:'all', sortCol:'verdict', sortDir:1 };
+let editingRowId = null;
+let confirmCallback = null;
 
-let countdownTimer = null;
-let refreshTimer   = null;
-let secondsLeft    = REFRESH_INTERVAL_MS / 1000;
+const STORAGE_KEY = 'hitl_dashboard_v2';
 
-/* ─────────────────────────────────────────────
-   CSV FETCH + PARSE — fully dynamic
-───────────────────────────────────────────── */
-const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
-
-function parsePct(s) {
-  if (!s) return null;
-  const n = parseFloat(s.replace('%','').trim());
-  return isNaN(n) ? null : n;
-}
-
-function csvLine(line) {
-  const res = []; let cur = ''; let inQ = false;
-  for (let i = 0; i < line.length; i++) {
-    const c = line[i];
-    if (c === '"') { inQ = !inQ; continue; }
-    if (c === ',' && !inQ) { res.push(cur.trim()); cur = ''; continue; }
-    cur += c;
-  }
-  res.push(cur.trim());
-  return res;
-}
-
-/* Detect tolerance columns from the header row.
-   Matches headers like: "Exact Match", "Within 1%", "Within 3%", "Within 40%", etc.
-   Also handles formats like "+-1%", "±5%", "Within 1", "+/- 20%" */
-function detectTolColumns(headerRow) {
-  const cols = [];
-  for (let i = FIXED_COLS.TOL_START; i < headerRow.length; i++) {
-    const h = headerRow[i].replace(/"/g,'').trim();
-    if (!h) continue;
-
-    let key = null, label = null;
-
-    const exactMatch = /exact\s*match/i.test(h);
-    if (exactMatch) { key = 'exact'; label = 'Exact'; }
-
-    if (!key) {
-      // "Within N%" or "Within N" 
-      const m1 = h.match(/within\s*([0-9.]+)\s*%?/i);
-      if (m1) { key = m1[1]; label = `±${m1[1]}%`; }
-    }
-    if (!key) {
-      // "+-N%", "±N%", "+/-N%"
-      const m2 = h.match(/[+±]\s*[/-]?\s*([0-9.]+)\s*%?/i);
-      if (m2) { key = m2[1]; label = `±${m2[1]}%`; }
-    }
-    if (!key) {
-      // bare number with %
-      const m3 = h.match(/^([0-9.]+)\s*%$/);
-      if (m3) { key = m3[1]; label = `±${m3[1]}%`; }
-    }
-
-    if (key) cols.push({ key, label, colIndex: i, header: h });
-  }
-  return cols;
-}
-
-async function fetchAndParse() {
-  const res = await fetch(CSV_URL + '&nocache=' + Date.now(), { signal: AbortSignal.timeout(8000) });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const text = await res.text();
-  const lines = text.trim().split('\n').filter(l => l.trim());
-  if (lines.length < 2) throw new Error('Empty sheet');
-
-  /* Row 0: "Auto vs HITL — Report Metrics Accuracy (n=380...)" — skip if not a header */
-  /* Row 1 (or 0): actual column headers */
-  let headerRowIdx = 0;
-  const firstRow = csvLine(lines[0]);
-  /* detect if first row is the real header by checking for "Metric Name" */
-  const isRealHeader = firstRow.some(c => /metric\s*name/i.test(c));
-  if (!isRealHeader && lines.length > 1) headerRowIdx = 1;
-
-  const headerRow = csvLine(lines[headerRowIdx]);
-  const tolCols = detectTolColumns(headerRow);
-  if (tolCols.length === 0) throw new Error('No tolerance columns found in header');
-
-  /* Parse data rows */
-  const rows = [];
-  for (let i = headerRowIdx + 1; i < lines.length; i++) {
-    const cols = csvLine(lines[i]);
-    if (!cols[FIXED_COLS.NAME]) continue;
-    const name = cols[FIXED_COLS.NAME].replace(/^"|"$/g,'').trim();
-    if (!name || /metric\s*name/i.test(name)) continue;
-
-    const pri    = (cols[FIXED_COLS.PRIORITY] || '').replace(/^"|"$/g,'').trim();
-    const min    = parsePct(cols[FIXED_COLS.MIN_ACCURACY]);
-    const id     = (cols[FIXED_COLS.DS_ID] || '').replace(/^"|"$/g,'').trim();
-
-    /* build vals map: key -> value */
-    const vals = {};
-    tolCols.forEach(tc => {
-      const raw = cols[tc.colIndex] || '0';
-      vals[tc.key] = parsePct(raw) ?? 0;
-    });
-
-    rows.push({ name, pri, min, id, vals });
-  }
-
-  return { rows, tolCols, rowCount: rows.length };
-}
-
-/* ─────────────────────────────────────────────
-   LOAD & REFRESH
-───────────────────────────────────────────── */
-async function loadData(isRefresh = false) {
-  if (isRefresh) {
-    document.getElementById('refresh-btn').classList.add('spinning');
-  }
-
+/* ═══════════════════════════════════════════
+   PERSISTENCE
+═══════════════════════════════════════════ */
+function loadDB() {
   try {
-    const { rows, tolCols, rowCount } = await fetchAndParse();
-
-    const prevRowCount   = state.rowCount;
-    const prevTolCount   = state.tolCols.length;
-    const prevActiveTol  = state.activeTol;
-
-    state.data     = rows;
-    state.rowCount = rowCount;
-
-    /* If new tolerance columns appeared, update the list */
-    const newTolKeys  = tolCols.map(t => t.key).join(',');
-    const prevTolKeys = state.tolCols.map(t => t.key).join(',');
-    const tolChanged  = newTolKeys !== prevTolKeys;
-
-    if (tolChanged || !state.activeTol) {
-      state.tolCols = tolCols;
-      /* Keep existing active tol if still present, else default to middle or first */
-      if (!state.activeTol || !tolCols.find(t => t.key === state.activeTol)) {
-        const fiveIdx = tolCols.findIndex(t => t.key === '5');
-        state.activeTol = fiveIdx >= 0 ? '5' : tolCols[Math.floor(tolCols.length / 2)]?.key || tolCols[0]?.key;
-      }
-      buildTolButtons();
-      buildSchemaDisplay();
-    }
-
-    state.lastUpdated = new Date();
-    document.getElementById('sheet-meta').textContent =
-      `Dream Play · ${rowCount} metrics · updated ${state.lastUpdated.toLocaleTimeString()}`;
-
-    setStatus('live');
-    clearError();
-
-    if (isRefresh) {
-      const msgs = [];
-      if (rowCount !== prevRowCount) msgs.push(`${rowCount - prevRowCount > 0 ? '+' : ''}${rowCount - prevRowCount} rows`);
-      if (tolChanged) msgs.push(`${tolCols.length - prevTolCount > 0 ? '+' : ''}${tolCols.length - prevTolCount} columns`);
-      showToast(msgs.length ? `Updated · ${msgs.join(', ')}` : 'Up to date');
-    }
-
-    render();
-  } catch (err) {
-    if (isRefresh) {
-      showToast('Refresh failed — showing last data');
-      setStatus('warn');
-      showError(`Could not reach Google Sheets: ${err.message}. Showing last known data. Make sure the sheet is shared as "Anyone with the link → Viewer".`);
-    } else {
-      /* First load failure */
-      setStatus('error');
-      showError(`Could not load from Google Sheets: ${err.message}.<br>Make sure the sheet is shared as <strong>Anyone with the link → Viewer</strong>. The dashboard will retry automatically.`);
-      document.getElementById('sheet-meta').textContent = 'Dream Play · connection error';
-    }
-  } finally {
-    document.getElementById('refresh-btn').classList.remove('spinning');
-  }
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) { DB = JSON.parse(saved); return; }
+  } catch(e) {}
+  DB = { rows: JSON.parse(JSON.stringify(DEFAULT_ROWS)), cols: JSON.parse(JSON.stringify(DEFAULT_COLS)) };
+}
+function saveDB() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); } catch(e) {}
+}
+function resetToDefaults() {
+  DB = { rows: JSON.parse(JSON.stringify(DEFAULT_ROWS)), cols: JSON.parse(JSON.stringify(DEFAULT_COLS)) };
+  saveDB(); state.activeTol = '5'; buildTolButtons(); render();
+  showToast('Reset to original data');
 }
 
-function startAutoRefresh() {
-  secondsLeft = REFRESH_INTERVAL_MS / 1000;
-  clearInterval(countdownTimer);
-  clearTimeout(refreshTimer);
-
-  countdownTimer = setInterval(() => {
-    secondsLeft--;
-    const el = document.getElementById('countdown');
-    if (secondsLeft > 0) {
-      el.textContent = `refresh in ${secondsLeft}s`;
-    } else {
-      el.textContent = 'refreshing…';
-    }
-  }, 1000);
-
-  refreshTimer = setTimeout(async () => {
-    clearInterval(countdownTimer);
-    await loadData(true);
-    startAutoRefresh();
-  }, REFRESH_INTERVAL_MS);
+/* ═══════════════════════════════════════════
+   VERDICT
+═══════════════════════════════════════════ */
+function getVerdict(actual, min) {
+  if (min === null || min === undefined) return 'na';
+  if (actual >= min) return 'pass';
+  if (actual >= min - 10) return 'cond';
+  return 'fail';
 }
+function verdictLabel(v) { return {pass:'Include',cond:'Conditional',fail:'Exclude',na:'No Target Set'}[v]; }
 
-function manualRefresh() {
-  clearInterval(countdownTimer);
-  clearTimeout(refreshTimer);
-  loadData(true).then(() => startAutoRefresh());
-}
-
-/* ─────────────────────────────────────────────
-   BUILD DYNAMIC UI
-───────────────────────────────────────────── */
+/* ═══════════════════════════════════════════
+   TOL BUTTONS
+═══════════════════════════════════════════ */
 function buildTolButtons() {
   const track = document.getElementById('tol-track');
   track.innerHTML = '';
-  state.tolCols.forEach(tc => {
+  // ensure activeTol is valid
+  if (!DB.cols.find(c => c.key === state.activeTol)) {
+    state.activeTol = DB.cols[Math.floor(DB.cols.length/2)]?.key || DB.cols[0]?.key;
+  }
+  DB.cols.forEach(c => {
     const btn = document.createElement('button');
-    btn.className = 'tol-btn' + (tc.key === state.activeTol ? ' active' : '');
-    btn.dataset.tol = tc.key;
-    btn.textContent = tc.label;
-    btn.onclick = () => setTol(tc.key);
+    btn.className = 'tol-btn' + (c.key === state.activeTol ? ' active' : '');
+    btn.dataset.tol = c.key;
+    btn.textContent = c.label;
+    btn.onclick = () => setTol(c.key);
     track.appendChild(btn);
   });
   updateTolDisplay();
 }
-
-function buildSchemaDisplay() {
-  const el = document.getElementById('schema-cols');
-  el.innerHTML = '';
-  state.tolCols.forEach(tc => {
-    const pill = document.createElement('span');
-    pill.className = 'schema-col' + (tc.key === state.activeTol ? ' active-col' : '');
-    pill.id = 'sc-' + tc.key;
-    pill.textContent = tc.header;
-    el.appendChild(pill);
-  });
-}
-
 function updateTolDisplay() {
-  const tc = state.tolCols.find(t => t.key === state.activeTol);
-  if (!tc) return;
-  const isExact = tc.key === 'exact';
-  document.getElementById('tol-display').innerHTML =
-    `${tc.label} <span>${isExact ? 'accuracy' : 'tolerance'}</span>`;
-
-  /* update schema pills */
-  document.querySelectorAll('.schema-col').forEach(el => {
-    el.classList.toggle('active-col', el.id === 'sc-' + state.activeTol);
-  });
+  const c = DB.cols.find(c => c.key === state.activeTol);
+  if (!c) return;
+  document.getElementById('tol-display').innerHTML = `${c.label} <span>tolerance</span>`;
 }
-
-/* ─────────────────────────────────────────────
-   FILTER CONTROLS
-───────────────────────────────────────────── */
 function setTol(key) {
   state.activeTol = key;
   document.querySelectorAll('.tol-btn').forEach(b => b.classList.toggle('active', b.dataset.tol === key));
-  updateTolDisplay();
-  render();
+  updateTolDisplay(); render();
 }
 
+/* ═══════════════════════════════════════════
+   FILTER CONTROLS
+═══════════════════════════════════════════ */
 function toggleVerdict(v) {
   if (state.verdicts.has(v) && state.verdicts.size === 1) return;
-  if (state.verdicts.size === 4) { state.verdicts = new Set([v]); }
-  else if (state.verdicts.has(v)) { state.verdicts.delete(v); }
-  else { state.verdicts.add(v); }
+  if (state.verdicts.size === 4) state.verdicts = new Set([v]);
+  else if (state.verdicts.has(v)) state.verdicts.delete(v);
+  else state.verdicts.add(v);
   updateVerdictUI(); render();
 }
 function updateVerdictUI() {
   ['pass','cond','fail','na'].forEach(v => {
-    const el = document.getElementById('vt-' + v);
+    const el = document.getElementById('vt-'+v);
     el.className = 'verdict-toggle';
-    if (state.verdicts.has(v)) el.classList.add('active-' + v);
+    if (state.verdicts.has(v)) el.classList.add('active-'+v);
   });
 }
 function setPri(p) {
@@ -597,143 +543,279 @@ function setPri(p) {
   render();
 }
 function setSort(col) {
-  if (state.sortCol === col) state.sortDir *= -1;
-  else { state.sortCol = col; state.sortDir = 1; }
+  if (state.sortCol === col) state.sortDir *= -1; else { state.sortCol = col; state.sortDir = 1; }
   render();
 }
 
-/* ─────────────────────────────────────────────
-   VERDICT LOGIC
-───────────────────────────────────────────── */
-function getVerdict(actual, min) {
-  if (min === null) return 'na';
-  if (actual >= min) return 'pass';
-  if (actual >= min - 10) return 'cond';
-  return 'fail';
-}
-function verdictLabel(v) { return { pass:'Include', cond:'Conditional', fail:'Exclude', na:'No Target Set' }[v]; }
-
-/* ─────────────────────────────────────────────
+/* ═══════════════════════════════════════════
    RENDER TABLE
-───────────────────────────────────────────── */
+═══════════════════════════════════════════ */
 function render() {
-  if (!state.activeTol || state.data.length === 0) return;
-  const search = document.getElementById('search-input').value.toLowerCase();
-
-  const enriched = state.data.map(r => {
-    const actual  = r.vals[state.activeTol] ?? 0;
+  const search = (document.getElementById('search-input').value || '').toLowerCase();
+  const enriched = DB.rows.map(r => {
+    const actual = r.vals[state.activeTol] ?? 0;
     const verdict = getVerdict(actual, r.min);
-    const gap     = r.min !== null ? actual - r.min : null;
-    return { ...r, actual, verdict, gap };
+    const gap = (r.min !== null && r.min !== undefined) ? actual - r.min : null;
+    return {...r, actual, verdict, gap};
   });
-
-  /* update summary counts */
-  const counts = { pass:0, cond:0, fail:0, na:0 };
+  const counts = {pass:0,cond:0,fail:0,na:0};
   enriched.forEach(r => counts[r.verdict]++);
   ['pass','cond','fail','na'].forEach(v => {
-    document.getElementById('s-' + v).textContent  = counts[v];
-    document.getElementById('vc-' + v).textContent = counts[v];
+    document.getElementById('s-'+v).textContent = counts[v];
+    document.getElementById('vc-'+v).textContent = counts[v];
   });
-
-  /* filter */
   let rows = enriched.filter(r => {
     if (!state.verdicts.has(r.verdict)) return false;
     if (state.pri !== 'all' && r.pri !== state.pri) return false;
-    if (search && !r.name.toLowerCase().includes(search) && !r.id.toLowerCase().includes(search)) return false;
+    if (search && !r.name.toLowerCase().includes(search) && !(r.dsId||'').toLowerCase().includes(search)) return false;
     return true;
   });
-
-  /* sort */
-  const so = { pass:0, cond:1, fail:2, na:3 };
-  rows.sort((a, b) => {
+  const so = {pass:0,cond:1,fail:2,na:3};
+  rows.sort((a,b) => {
     let av, bv;
-    if      (state.sortCol === 'name')   { av = a.name;    bv = b.name; }
-    else if (state.sortCol === 'actual') { av = a.actual;  bv = b.actual; }
-    else if (state.sortCol === 'min')    { av = a.min ?? -1; bv = b.min ?? -1; }
-    else if (state.sortCol === 'gap')    { av = a.gap ?? -999; bv = b.gap ?? -999; }
-    else                                 { av = so[a.verdict]; bv = so[b.verdict]; }
-    if (typeof av === 'string') return state.sortDir * av.localeCompare(bv);
-    return state.sortDir * (av - bv);
+    if (state.sortCol==='name')   {av=a.name; bv=b.name;}
+    else if (state.sortCol==='actual') {av=a.actual; bv=b.actual;}
+    else if (state.sortCol==='min')    {av=a.min??-1; bv=b.min??-1;}
+    else if (state.sortCol==='gap')    {av=a.gap??-999; bv=b.gap??-999;}
+    else {av=so[a.verdict]; bv=so[b.verdict];}
+    if (typeof av==='string') return state.sortDir*av.localeCompare(bv);
+    return state.sortDir*(av-bv);
   });
-
-  document.getElementById('result-count').textContent = `${rows.length} of ${state.data.length} metrics`;
-
-  if (rows.length === 0) {
+  document.getElementById('result-count').textContent = `${rows.length} of ${DB.rows.length} metrics`;
+  document.getElementById('sheet-meta').textContent = `Dream Play · ${DB.rows.length} metrics · ${DB.cols.length} tolerance columns`;
+  if (!rows.length) {
     document.getElementById('table-area').innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg><p>No metrics match current filters</p></div>`;
     return;
   }
-
-  const si = col => {
-    const a = state.sortCol === col;
-    return `<span class="sort-icon${a ? ' sort-active' : ''}">${a ? (state.sortDir === 1 ? '↑' : '↓') : '↕'}</span>`;
-  };
-
-  const tc = state.tolCols.find(t => t.key === state.activeTol);
-  const colLabel = tc ? tc.header : state.activeTol;
-
+  const si = col => { const a=state.sortCol===col; return `<span class="sort-icon${a?' sort-active':''}">${a?(state.sortDir===1?'↑':'↓'):'↕'}</span>`; };
+  const tc = DB.cols.find(c => c.key === state.activeTol);
+  const colLabel = tc ? tc.label : state.activeTol;
   let html = `<table><thead><tr>
     <th style="min-width:200px" onclick="setSort('name')">Metric name${si('name')}</th>
     <th style="width:52px">Priority</th>
     <th style="width:82px" onclick="setSort('min')">Min target${si('min')}</th>
-    <th style="width:150px" onclick="setSort('actual')">${colLabel}${si('actual')}</th>
+    <th style="width:148px" onclick="setSort('actual')">${colLabel}${si('actual')}</th>
     <th style="width:68px" onclick="setSort('gap')">Gap${si('gap')}</th>
-    <th style="width:128px" onclick="setSort('verdict')">Verdict${si('verdict')}</th>
+    <th style="width:130px" onclick="setSort('verdict')">Verdict${si('verdict')}</th>
+    <th style="width:68px">Actions</th>
   </tr></thead><tbody>`;
-
   rows.forEach(r => {
-    const ac = { pass:'actual-pass', cond:'actual-cond', fail:'actual-fail', na:'actual-na' }[r.verdict];
-    const fc = { pass:'fill-pass',   cond:'fill-cond',   fail:'fill-fail',   na:'fill-na'  }[r.verdict];
-    const bc = { pass:'badge-pass',  cond:'badge-cond',  fail:'badge-fail',  na:'badge-na' }[r.verdict];
-    const gH = r.gap !== null
-      ? `<span class="gap-val ${r.gap >= 0 ? 'gap-pos' : r.gap >= -10 ? 'gap-neg-slight' : 'gap-neg'}">${r.gap >= 0 ? '+' : ''}${r.gap}pp</span>`
-      : `<span class="gap-na">—</span>`;
-    const mH = r.min !== null ? `<span class="min-val">${r.min}%</span>` : `<span class="min-na">—</span>`;
+    const ac={pass:'actual-pass',cond:'actual-cond',fail:'actual-fail',na:'actual-na'}[r.verdict];
+    const fc={pass:'fill-pass',cond:'fill-cond',fail:'fill-fail',na:'fill-na'}[r.verdict];
+    const bc={pass:'badge-pass',cond:'badge-cond',fail:'badge-fail',na:'badge-na'}[r.verdict];
+    const gH = r.gap!==null ? `<span class="gap-val ${r.gap>=0?'gap-pos':r.gap>=-10?'gap-neg-slight':'gap-neg'}">${r.gap>=0?'+':''}${r.gap}pp</span>` : `<span class="gap-na">—</span>`;
+    const mH = (r.min!==null&&r.min!==undefined) ? `<span class="min-val">${r.min}%</span>` : `<span class="min-na">—</span>`;
     html += `<tr>
-      <td><div class="metric-name">${r.name}</div><div class="metric-id">${r.id || '—'}</div></td>
-      <td><span class="pri-tag tag-${r.pri ? r.pri.toLowerCase() : 'p1'}">${r.pri || '—'}</span></td>
+      <td><div class="metric-name">${esc(r.name)}</div><div class="metric-id">${esc(r.dsId||'—')}</div></td>
+      <td><span class="pri-tag tag-${(r.pri||'p1').toLowerCase()}">${r.pri||'—'}</span></td>
       <td>${mH}</td>
       <td><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill ${fc}" style="width:${r.actual}%"></div></div><span class="actual-val ${ac}">${r.actual}%</span></div></td>
       <td>${gH}</td>
       <td><span class="verdict-badge ${bc}">${verdictLabel(r.verdict)}</span></td>
+      <td><div class="row-actions">
+        <button class="row-btn edit-btn" title="Edit" onclick="openRowModal('${r.id}')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+        <button class="row-btn del-btn" title="Delete" onclick="confirmDeleteRow('${r.id}','${esc(r.name)}')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+      </div></td>
     </tr>`;
   });
-
   html += '</tbody></table>';
   document.getElementById('table-area').innerHTML = html;
 }
 
-/* ─────────────────────────────────────────────
-   UI HELPERS
-───────────────────────────────────────────── */
-function setStatus(s) {
-  const dot = document.getElementById('status-dot');
-  const lbl = document.getElementById('data-status');
-  if (s === 'live')  { dot.style.background = 'var(--green)'; lbl.textContent = 'Live · Google Sheets'; }
-  if (s === 'warn')  { dot.style.background = 'var(--amber)'; lbl.textContent = 'Using cached data'; }
-  if (s === 'error') { dot.style.background = 'var(--red)';   lbl.textContent = 'Connection error'; }
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ═══════════════════════════════════════════
+   ROW MODAL — add / edit
+═══════════════════════════════════════════ */
+function openRowModal(rowId) {
+  editingRowId = rowId;
+  const row = rowId ? DB.rows.find(r => r.id === rowId) : null;
+  document.getElementById('row-modal-title').textContent = row ? 'Edit metric' : 'Add metric';
+  document.getElementById('f-name').value = row ? row.name : '';
+  document.getElementById('f-id').value   = row ? (row.dsId||'') : '';
+  document.getElementById('f-pri').value  = row ? (row.pri||'P0') : 'P0';
+  document.getElementById('f-min').value  = (row && row.min !== null && row.min !== undefined) ? row.min : '';
+
+  // build tol inputs
+  const grid = document.getElementById('tol-inputs');
+  grid.innerHTML = '';
+  DB.cols.forEach(c => {
+    const val = row ? (row.vals[c.key] ?? '') : '';
+    grid.innerHTML += `<div class="tol-field">
+      <div class="form-label" style="font-family:var(--mono);font-size:10px;color:var(--text2);margin-bottom:4px">${esc(c.label)}</div>
+      <input class="form-input" data-tolkey="${esc(c.key)}" type="number" min="0" max="100" placeholder="0–100" value="${val}" style="padding:6px 8px;font-family:var(--mono);font-size:12px">
+    </div>`;
+  });
+
+  document.getElementById('row-modal-overlay').classList.add('open');
+  setTimeout(() => document.getElementById('f-name').focus(), 50);
 }
 
-let toastTimer;
+function closeRowModal(e) {
+  if (e && e.target !== document.getElementById('row-modal-overlay')) return;
+  document.getElementById('row-modal-overlay').classList.remove('open');
+  editingRowId = null;
+}
+
+function saveRow() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { document.getElementById('f-name').focus(); showToast('Metric name is required'); return; }
+
+  const minRaw = document.getElementById('f-min').value.trim();
+  const min = minRaw === '' ? null : parseFloat(minRaw);
+
+  const vals = {};
+  document.querySelectorAll('#tol-inputs input[data-tolkey]').forEach(inp => {
+    vals[inp.dataset.tolkey] = parseFloat(inp.value) || 0;
+  });
+
+  if (editingRowId) {
+    const idx = DB.rows.findIndex(r => r.id === editingRowId);
+    if (idx >= 0) {
+      DB.rows[idx] = { ...DB.rows[idx], name, dsId: document.getElementById('f-id').value.trim(), pri: document.getElementById('f-pri').value, min, vals };
+      showToast('Metric updated');
+    }
+  } else {
+    DB.rows.push({ id: 'r' + Date.now(), name, dsId: document.getElementById('f-id').value.trim(), pri: document.getElementById('f-pri').value, min, vals });
+    showToast('Metric added');
+  }
+
+  saveDB();
+  document.getElementById('row-modal-overlay').classList.remove('open');
+  editingRowId = null;
+  render();
+}
+
+/* ═══════════════════════════════════════════
+   COLUMN MANAGER
+═══════════════════════════════════════════ */
+function openColManager() {
+  renderColList();
+  document.getElementById('col-modal-overlay').classList.add('open');
+  setTimeout(() => document.getElementById('new-col-label').focus(), 50);
+}
+function closeColModal(e) {
+  if (e && e.target !== document.getElementById('col-modal-overlay')) return;
+  document.getElementById('col-modal-overlay').classList.remove('open');
+  buildTolButtons(); render();
+}
+
+function renderColList() {
+  const list = document.getElementById('col-list');
+  list.innerHTML = DB.cols.map((c,i) => `
+    <div class="col-item">
+      <div class="col-item-name">${esc(c.label)}</div>
+      <div class="col-item-type" style="font-family:var(--mono);font-size:10px;color:var(--text3)">key: ${esc(c.key)}</div>
+      ${DB.cols.length > 1 ? `<button class="col-del-btn" onclick="deleteColumn('${esc(c.key)}')" title="Delete column">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+      </button>` : '<div style="width:22px"></div>'}
+    </div>`).join('');
+}
+
+function addColumn() {
+  const raw = document.getElementById('new-col-label').value.trim();
+  if (!raw) return;
+
+  // derive a key from label
+  let key;
+  const exactM = /exact/i.test(raw);
+  if (exactM) { key = 'exact'; }
+  else {
+    const numM = raw.match(/([0-9.]+)/);
+    key = numM ? numM[1] : raw.toLowerCase().replace(/\s+/g,'_');
+  }
+
+  if (DB.cols.find(c => c.key === key)) { showToast('Column already exists'); return; }
+
+  // normalise label
+  let label = raw;
+  if (!exactM && !raw.includes('±') && !raw.includes('+-') && /^[0-9]/.test(raw)) label = '±' + raw;
+
+  DB.cols.push({ key, label });
+  // add default 0 value to all existing rows
+  DB.rows.forEach(r => { r.vals[key] = 0; });
+  saveDB();
+  document.getElementById('new-col-label').value = '';
+  renderColList();
+  showToast(`Column "${label}" added — update each metric's value`);
+}
+
+function deleteColumn(key) {
+  if (DB.cols.length <= 1) { showToast('Must keep at least one column'); return; }
+  confirmAction(
+    'Delete column',
+    `Remove the "${DB.cols.find(c=>c.key===key)?.label}" column from all ${DB.rows.length} metrics? This cannot be undone.`,
+    () => {
+      DB.cols = DB.cols.filter(c => c.key !== key);
+      DB.rows.forEach(r => { delete r.vals[key]; });
+      if (state.activeTol === key) state.activeTol = DB.cols[0].key;
+      saveDB(); renderColList(); showToast('Column deleted');
+    }, 'Delete', 'btn-red'
+  );
+}
+
+/* ═══════════════════════════════════════════
+   DELETE ROW
+═══════════════════════════════════════════ */
+function confirmDeleteRow(id, name) {
+  confirmAction('Delete metric', `Remove "${name}" from the dashboard? This cannot be undone.`, () => {
+    DB.rows = DB.rows.filter(r => r.id !== id);
+    saveDB(); render(); showToast('Metric deleted');
+  });
+}
+
+/* ═══════════════════════════════════════════
+   CONFIRM DIALOG
+═══════════════════════════════════════════ */
+function confirmAction(title, msg, cb, okLabel='Delete', okClass='btn-red') {
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-msg').textContent = msg;
+  const okBtn = document.getElementById('confirm-ok');
+  okBtn.textContent = okLabel;
+  okBtn.className = 'btn ' + okClass;
+  confirmCallback = cb;
+  document.getElementById('confirm-overlay').classList.add('open');
+}
+function closeConfirm(ok) {
+  document.getElementById('confirm-overlay').classList.remove('open');
+  if (ok && confirmCallback) confirmCallback();
+  confirmCallback = null;
+}
+
+/* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+let toastT;
 function showToast(msg) {
   const t = document.getElementById('toast');
   document.getElementById('toast-msg').textContent = msg;
   t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
-function showError(html) {
-  document.getElementById('error-area').innerHTML = `<div class="error-banner">${html}</div>`;
-}
-function clearError() {
-  document.getElementById('error-area').innerHTML = '';
-}
+/* ═══════════════════════════════════════════
+   KEYBOARD
+═══════════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('row-modal-overlay').classList.remove('open');
+    document.getElementById('col-modal-overlay').classList.remove('open');
+    closeConfirm(false);
+  }
+  if ((e.key === 'Enter') && document.getElementById('row-modal-overlay').classList.contains('open')) {
+    if (document.activeElement.tagName !== 'BUTTON') saveRow();
+  }
+});
 
-/* ─────────────────────────────────────────────
+/* ═══════════════════════════════════════════
    INIT
-───────────────────────────────────────────── */
+═══════════════════════════════════════════ */
+loadDB();
 updateVerdictUI();
-loadData(false).then(() => startAutoRefresh());
+buildTolButtons();
+render();
+document.getElementById('data-status').textContent = 'Local storage';
 </script>
 </body>
 </html>
