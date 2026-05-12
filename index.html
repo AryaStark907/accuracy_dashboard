@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto vs HITL — Metric Accuracy Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:       #f5f4fb;
+    --surface:  #ffffff;
+    --surface2: #f0eef9;
+    --surface3: #e8e5f4;
+    --border:   #e3dff2;
+    --border2:  #c9c2e8;
+    --text:     #1c1830;
+    --text2:    #6b638f;
+    --text3:    #a89ec8;
+    --purple:        #6c47ff;
+    --purple-mid:    #8b6aff;
+    --purple-light:  #ede9ff;
+    --purple-lighter:#f5f3ff;
+    --purple-border: #c4b8ff;
+    --green:     #0fa86e;
+    --green-dim: #e8f7f2;
+    --green-bdr: #a3dfc9;
+    --amber:     #c97c0a;
+    --amber-dim: #fef4e2;
+    --amber-bdr: #f8d493;
+    --red:       #d63a4a;
+    --red-dim:   #fdeef0;
+    --red-bdr:   #f4b3bb;
+    --gray-dim:  #f0eef9;
+    --gray-bdr:  #cdc8e8;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+    --r: 8px; --r-lg: 12px;
+    --shadow-sm: 0 1px 3px rgba(108,71,255,0.07), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 2px 8px rgba(108,71,255,0.08), 0 1px 3px rgba(0,0,0,0.05);
+  }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.5; min-height: 100vh; }
+
+  /* HEADER */
+  .header {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 0 28px; height: 58px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm);
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 32px; height: 32px; background: var(--purple); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 8px rgba(108,71,255,0.3); }
+  .logo svg { width: 16px; height: 16px; fill: #fff; }
+  .header h1 { font-size: 14.5px; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
+  .header-sub { font-size: 11px; color: var(--text3); font-family: var(--mono); }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .data-badge { font-family: var(--mono); font-size: 11px; color: var(--text2); border: 1px solid var(--border2); background: var(--surface2); padding: 4px 11px; border-radius: 20px; display: flex; align-items: center; gap: 6px; }
+  .data-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .refresh-btn { font-family: var(--mono); font-size: 11px; color: var(--text2); border: 1px solid var(--border2); background: var(--surface2); padding: 4px 11px; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all 0.12s; }
+  .refresh-btn:hover { border-color: var(--purple-border); color: var(--purple); background: var(--purple-lighter); }
+  .refresh-btn svg { transition: transform 0.4s; }
+  .refresh-btn.spinning svg { animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .countdown { font-family: var(--mono); font-size: 10px; color: var(--text3); }
+
+  /* LAYOUT */
+  .main { display: flex; height: calc(100vh - 58px); }
+
+  /* SIDEBAR */
+  .sidebar { width: 268px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border); padding: 20px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; }
+  .filter-section { display: flex; flex-direction: column; gap: 9px; }
+  .filter-label { font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: var(--text3); }
+
+  /* Tolerance — dynamically built */
+  .tol-display { font-family: var(--mono); font-size: 21px; font-weight: 500; color: var(--purple); letter-spacing: -0.02em; margin: 2px 0 6px; }
+  .tol-display span { font-size: 12px; color: var(--text3); font-weight: 400; }
+  .tol-track { display: flex; flex-wrap: wrap; gap: 3px; }
+  .tol-btn { flex: 1; min-width: 36px; background: var(--surface2); border: 1px solid var(--border); border-radius: 5px; color: var(--text3); font-family: var(--mono); font-size: 9px; font-weight: 500; padding: 6px 2px; cursor: pointer; text-align: center; transition: all 0.12s; }
+  .tol-btn:hover { border-color: var(--purple-border); color: var(--purple-mid); background: var(--purple-lighter); }
+  .tol-btn.active { background: var(--purple-light); border-color: var(--purple); color: var(--purple); box-shadow: 0 0 0 1px var(--purple); }
+
+  /* Verdict */
+  .verdict-filters { display: flex; flex-direction: column; gap: 5px; }
+  .verdict-toggle { display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; border-radius: var(--r); border: 1px solid var(--border); background: var(--surface2); cursor: pointer; transition: all 0.12s; user-select: none; }
+  .verdict-toggle:hover { border-color: var(--border2); }
+  .verdict-toggle.active-pass { background: var(--green-dim); border-color: var(--green-bdr); }
+  .verdict-toggle.active-cond { background: var(--amber-dim); border-color: var(--amber-bdr); }
+  .verdict-toggle.active-fail { background: var(--red-dim);   border-color: var(--red-bdr); }
+  .verdict-toggle.active-na   { background: var(--gray-dim);  border-color: var(--gray-bdr); }
+  .vt-left { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--text); }
+  .vt-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-pass { background: var(--green); } .dot-cond { background: var(--amber); }
+  .dot-fail { background: var(--red); }  .dot-na   { background: var(--text3); }
+  .vt-count { font-family: var(--mono); font-size: 11px; color: var(--text2); background: var(--surface3); padding: 2px 7px; border-radius: 10px; font-weight: 500; }
+
+  /* Priority */
+  .priority-row { display: flex; gap: 5px; }
+  .pri-btn { flex: 1; padding: 7px; border-radius: var(--r); border: 1px solid var(--border); background: var(--surface2); color: var(--text3); font-family: var(--mono); font-size: 12px; font-weight: 500; cursor: pointer; text-align: center; transition: all 0.12s; }
+  .pri-btn:hover { border-color: var(--purple-border); color: var(--purple); background: var(--purple-lighter); }
+  .pri-btn.active { background: var(--purple-light); border-color: var(--purple); color: var(--purple); box-shadow: 0 0 0 1px var(--purple); }
+
+  /* Stats */
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .stat-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); padding: 10px 12px; }
+  .stat-label { font-size: 10px; color: var(--text3); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px; }
+  .stat-val { font-family: var(--mono); font-size: 24px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
+  .stat-val.pass { color: var(--green); } .stat-val.cond { color: var(--amber); }
+  .stat-val.fail { color: var(--red); }  .stat-val.na   { color: var(--text3); }
+
+  /* Schema pill */
+  .schema-info { background: var(--purple-lighter); border: 1px solid var(--purple-border); border-radius: var(--r); padding: 8px 10px; }
+  .schema-info .si-label { font-family: var(--mono); font-size: 9.5px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .schema-cols { display: flex; flex-wrap: wrap; gap: 4px; }
+  .schema-col { font-family: var(--mono); font-size: 10px; background: var(--purple-light); color: var(--purple); border: 1px solid var(--purple-border); padding: 2px 7px; border-radius: 10px; }
+  .schema-col.active-col { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+  .divider { height: 1px; background: var(--border); }
+
+  /* CONTENT */
+  .content { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+  .topbar { padding: 13px 22px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+  .search-wrap { flex: 1; position: relative; max-width: 340px; }
+  .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text3); pointer-events: none; }
+  .search-input { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); color: var(--text); font-family: var(--sans); font-size: 13px; padding: 7px 12px 7px 32px; outline: none; transition: border-color 0.12s, box-shadow 0.12s; }
+  .search-input::placeholder { color: var(--text3); }
+  .search-input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(108,71,255,0.1); background: var(--surface); }
+  .result-count { font-family: var(--mono); font-size: 11.5px; color: var(--text3); margin-left: auto; white-space: nowrap; }
+
+  /* Table */
+  .table-container { flex: 1; overflow-y: auto; padding: 18px 22px; }
+  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: var(--surface2); }
+  th { padding: 11px 14px; text-align: left; font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text3); border-bottom: 1px solid var(--border); white-space: nowrap; cursor: pointer; user-select: none; transition: color 0.1s; }
+  th:hover { color: var(--purple); }
+  .sort-icon { margin-left: 3px; font-size: 9px; opacity: 0.5; }
+  th.sort-active { color: var(--purple); }
+  th.sort-active .sort-icon { opacity: 1; }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.08s; }
+  tbody tr:hover { background: var(--purple-lighter); }
+  tbody tr:last-child { border-bottom: none; }
+  td { padding: 10px 14px; vertical-align: middle; }
+
+  .metric-name { font-weight: 500; color: var(--text); font-size: 13px; }
+  .metric-id { font-family: var(--mono); font-size: 10px; color: var(--text3); margin-top: 2px; }
+  .pri-tag { display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 5px; }
+  .tag-p0 { background: var(--purple-light); color: var(--purple); border: 1px solid var(--purple-border); }
+  .tag-p1 { background: var(--surface3); color: var(--text2); border: 1px solid var(--border2); }
+
+  .min-val { font-family: var(--mono); font-size: 13px; color: var(--text2); font-weight: 500; }
+  .min-na  { color: var(--text3); font-size: 13px; }
+
+  .actual-val { font-family: var(--mono); font-size: 13.5px; font-weight: 500; }
+  .actual-pass { color: var(--green); } .actual-cond { color: var(--amber); }
+  .actual-fail { color: var(--red); }  .actual-na { color: var(--text3); }
+
+  .progress-wrap { display: flex; align-items: center; gap: 10px; }
+  .progress-bar { flex: 1; height: 5px; background: var(--surface3); border-radius: 3px; overflow: hidden; max-width: 80px; }
+  .progress-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .fill-pass { background: var(--green); } .fill-cond { background: var(--amber); }
+  .fill-fail { background: var(--red); }  .fill-na { background: var(--text3); }
+
+  .verdict-badge { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 10.5px; font-weight: 500; padding: 3px 10px; border-radius: 20px; white-space: nowrap; border: 1px solid transparent; }
+  .badge-pass { background: var(--green-dim); color: var(--green); border-color: var(--green-bdr); }
+  .badge-cond { background: var(--amber-dim); color: var(--amber); border-color: var(--amber-bdr); }
+  .badge-fail { background: var(--red-dim);   color: var(--red);   border-color: var(--red-bdr); }
+  .badge-na   { background: var(--gray-dim);  color: var(--text2); border-color: var(--gray-bdr); }
+
+  .gap-val { font-family: var(--mono); font-size: 12.5px; font-weight: 500; }
+  .gap-pos { color: var(--green); } .gap-neg-slight { color: var(--amber); }
+  .gap-neg { color: var(--red); }  .gap-na { color: var(--text3); }
+
+  /* toast */
+  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: var(--r); padding: 10px 16px; font-family: var(--mono); font-size: 12px; color: var(--text2); display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(8px); transition: all 0.25s; pointer-events: none; z-index: 200; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast .t-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple); flex-shrink: 0; }
+
+  .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 20px; color: var(--text3); gap: 12px; }
+  .empty-state svg { width: 36px; height: 36px; opacity: 0.35; }
+  .empty-state p { font-family: var(--mono); font-size: 13px; }
+  .error-banner { margin: 16px 22px; padding: 10px 14px; background: var(--amber-dim); border: 1px solid var(--amber-bdr); border-radius: var(--r); font-family: var(--mono); font-size: 12px; color: var(--amber); }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--purple-border); }
+
+  .loading { display: flex; align-items: center; justify-content: center; height: 200px; gap: 10px; font-family: var(--mono); font-size: 13px; color: var(--text3); }
+  .spinner { width: 18px; height: 18px; border: 2px solid var(--border2); border-top-color: var(--purple); border-radius: 50%; animation: spin 0.7s linear infinite; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm13 2a3 3 0 100 6 3 3 0 000-6z"/></svg>
+    </div>
+    <div>
+      <h1>Auto vs HITL — Accuracy Report</h1>
+      <div class="header-sub" id="sheet-meta">Dream Play · loading…</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="countdown" id="countdown"></span>
+    <button class="refresh-btn" id="refresh-btn" onclick="manualRefresh()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+      Refresh
+    </button>
+    <div class="data-badge"><span class="dot" id="status-dot"></span><span id="data-status">Connecting…</span></div>
+  </div>
+</header>
+
+<div class="main">
+  <aside class="sidebar">
+
+    <div class="filter-section">
+      <div class="filter-label">Summary</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Include</div><div class="stat-val pass" id="s-pass">—</div></div>
+        <div class="stat-card"><div class="stat-label">Conditional</div><div class="stat-val cond" id="s-cond">—</div></div>
+        <div class="stat-card"><div class="stat-label">Exclude</div><div class="stat-val fail" id="s-fail">—</div></div>
+        <div class="stat-card"><div class="stat-label">No Target</div><div class="stat-val na" id="s-na">—</div></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="filter-section">
+      <div class="filter-label">Accuracy Tolerance</div>
+      <div class="tol-display" id="tol-display">— <span>loading…</span></div>
+      <div class="tol-track" id="tol-track">
+        <!-- dynamically populated from sheet columns -->
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="filter-section">
+      <div class="filter-label">Detected Columns</div>
+      <div class="schema-info">
+        <div class="si-label">Tolerance columns from sheet</div>
+        <div class="schema-cols" id="schema-cols"><span style="font-family:var(--mono);font-size:11px;color:var(--text3)">loading…</span></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="filter-section">
+      <div class="filter-label">Verdict</div>
+      <div class="verdict-filters">
+        <div class="verdict-toggle" id="vt-pass" onclick="toggleVerdict('pass')"><div class="vt-left"><div class="vt-dot dot-pass"></div>Include</div><div class="vt-count" id="vc-pass">0</div></div>
+        <div class="verdict-toggle" id="vt-cond" onclick="toggleVerdict('cond')"><div class="vt-left"><div class="vt-dot dot-cond"></div>Conditional</div><div class="vt-count" id="vc-cond">0</div></div>
+        <div class="verdict-toggle" id="vt-fail" onclick="toggleVerdict('fail')"><div class="vt-left"><div class="vt-dot dot-fail"></div>Exclude</div><div class="vt-count" id="vc-fail">0</div></div>
+        <div class="verdict-toggle" id="vt-na" onclick="toggleVerdict('na')"><div class="vt-left"><div class="vt-dot dot-na"></div>No Target Set</div><div class="vt-count" id="vc-na">0</div></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="filter-section">
+      <div class="filter-label">Priority</div>
+      <div class="priority-row">
+        <button class="pri-btn active" data-pri="all" onclick="setPri('all')">All</button>
+        <button class="pri-btn" data-pri="P0" onclick="setPri('P0')">P0</button>
+        <button class="pri-btn" data-pri="P1" onclick="setPri('P1')">P1</button>
+      </div>
+    </div>
+
+  </aside>
+
+  <div class="content">
+    <div class="topbar">
+      <div class="search-wrap">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" class="search-input" placeholder="Search metrics or IDs…" id="search-input" oninput="render()">
+      </div>
+      <div class="result-count" id="result-count">— metrics</div>
+    </div>
+    <div id="error-area"></div>
+    <div class="table-container">
+      <div class="table-wrap">
+        <div id="table-area">
+          <div class="loading"><div class="spinner"></div>Fetching from Google Sheets…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="t-dot"></span><span id="toast-msg"></span></div>
+
+<script>
+/* ─────────────────────────────────────────────
+   CONFIG — only thing you ever need to change
+───────────────────────────────────────────── */
+const SHEET_ID   = '1aA_0eR32mJov8bw77HvVTs7yqxCpyqEJeTINlVxegGg';
+const SHEET_NAME = 'report metrcis accuracy';
+const REFRESH_INTERVAL_MS = 60000; // auto-refresh every 60 seconds
+
+/* ─────────────────────────────────────────────
+   SCHEMA — fully discovered from the sheet.
+   We only assume these fixed columns by index:
+     0: Metric Name in Report
+     1: Priority
+     2: Min Expected Accuracy
+     3: DS Metric ID
+     4+: tolerance columns (auto-detected by header)
+───────────────────────────────────────────── */
+const FIXED_COLS = { NAME:0, PRIORITY:1, MIN_ACCURACY:2, DS_ID:3, TOL_START:4 };
+
+/* ─────────────────────────────────────────────
+   STATE
+───────────────────────────────────────────── */
+let state = {
+  data: [],          // parsed rows
+  tolCols: [],       // [{key, label, colIndex}] — auto-discovered
+  activeTol: null,   // key of current tolerance
+  verdicts: new Set(['pass','cond','fail','na']),
+  pri: 'all',
+  sortCol: 'verdict',
+  sortDir: 1,
+  lastUpdated: null,
+  rowCount: 0,
+};
+
+let countdownTimer = null;
+let refreshTimer   = null;
+let secondsLeft    = REFRESH_INTERVAL_MS / 1000;
+
+/* ─────────────────────────────────────────────
+   CSV FETCH + PARSE — fully dynamic
+───────────────────────────────────────────── */
+const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
+
+function parsePct(s) {
+  if (!s) return null;
+  const n = parseFloat(s.replace('%','').trim());
+  return isNaN(n) ? null : n;
+}
+
+function csvLine(line) {
+  const res = []; let cur = ''; let inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (c === '"') { inQ = !inQ; continue; }
+    if (c === ',' && !inQ) { res.push(cur.trim()); cur = ''; continue; }
+    cur += c;
+  }
+  res.push(cur.trim());
+  return res;
+}
+
+/* Detect tolerance columns from the header row.
+   Matches headers like: "Exact Match", "Within 1%", "Within 3%", "Within 40%", etc.
+   Also handles formats like "+-1%", "±5%", "Within 1", "+/- 20%" */
+function detectTolColumns(headerRow) {
+  const cols = [];
+  for (let i = FIXED_COLS.TOL_START; i < headerRow.length; i++) {
+    const h = headerRow[i].replace(/"/g,'').trim();
+    if (!h) continue;
+
+    let key = null, label = null;
+
+    const exactMatch = /exact\s*match/i.test(h);
+    if (exactMatch) { key = 'exact'; label = 'Exact'; }
+
+    if (!key) {
+      // "Within N%" or "Within N" 
+      const m1 = h.match(/within\s*([0-9.]+)\s*%?/i);
+      if (m1) { key = m1[1]; label = `±${m1[1]}%`; }
+    }
+    if (!key) {
+      // "+-N%", "±N%", "+/-N%"
+      const m2 = h.match(/[+±]\s*[/-]?\s*([0-9.]+)\s*%?/i);
+      if (m2) { key = m2[1]; label = `±${m2[1]}%`; }
+    }
+    if (!key) {
+      // bare number with %
+      const m3 = h.match(/^([0-9.]+)\s*%$/);
+      if (m3) { key = m3[1]; label = `±${m3[1]}%`; }
+    }
+
+    if (key) cols.push({ key, label, colIndex: i, header: h });
+  }
+  return cols;
+}
+
+async function fetchAndParse() {
+  const res = await fetch(CSV_URL + '&nocache=' + Date.now(), { signal: AbortSignal.timeout(8000) });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const text = await res.text();
+  const lines = text.trim().split('\n').filter(l => l.trim());
+  if (lines.length < 2) throw new Error('Empty sheet');
+
+  /* Row 0: "Auto vs HITL — Report Metrics Accuracy (n=380...)" — skip if not a header */
+  /* Row 1 (or 0): actual column headers */
+  let headerRowIdx = 0;
+  const firstRow = csvLine(lines[0]);
+  /* detect if first row is the real header by checking for "Metric Name" */
+  const isRealHeader = firstRow.some(c => /metric\s*name/i.test(c));
+  if (!isRealHeader && lines.length > 1) headerRowIdx = 1;
+
+  const headerRow = csvLine(lines[headerRowIdx]);
+  const tolCols = detectTolColumns(headerRow);
+  if (tolCols.length === 0) throw new Error('No tolerance columns found in header');
+
+  /* Parse data rows */
+  const rows = [];
+  for (let i = headerRowIdx + 1; i < lines.length; i++) {
+    const cols = csvLine(lines[i]);
+    if (!cols[FIXED_COLS.NAME]) continue;
+    const name = cols[FIXED_COLS.NAME].replace(/^"|"$/g,'').trim();
+    if (!name || /metric\s*name/i.test(name)) continue;
+
+    const pri    = (cols[FIXED_COLS.PRIORITY] || '').replace(/^"|"$/g,'').trim();
+    const min    = parsePct(cols[FIXED_COLS.MIN_ACCURACY]);
+    const id     = (cols[FIXED_COLS.DS_ID] || '').replace(/^"|"$/g,'').trim();
+
+    /* build vals map: key -> value */
+    const vals = {};
+    tolCols.forEach(tc => {
+      const raw = cols[tc.colIndex] || '0';
+      vals[tc.key] = parsePct(raw) ?? 0;
+    });
+
+    rows.push({ name, pri, min, id, vals });
+  }
+
+  return { rows, tolCols, rowCount: rows.length };
+}
+
+/* ─────────────────────────────────────────────
+   LOAD & REFRESH
+───────────────────────────────────────────── */
+async function loadData(isRefresh = false) {
+  if (isRefresh) {
+    document.getElementById('refresh-btn').classList.add('spinning');
+  }
+
+  try {
+    const { rows, tolCols, rowCount } = await fetchAndParse();
+
+    const prevRowCount   = state.rowCount;
+    const prevTolCount   = state.tolCols.length;
+    const prevActiveTol  = state.activeTol;
+
+    state.data     = rows;
+    state.rowCount = rowCount;
+
+    /* If new tolerance columns appeared, update the list */
+    const newTolKeys  = tolCols.map(t => t.key).join(',');
+    const prevTolKeys = state.tolCols.map(t => t.key).join(',');
+    const tolChanged  = newTolKeys !== prevTolKeys;
+
+    if (tolChanged || !state.activeTol) {
+      state.tolCols = tolCols;
+      /* Keep existing active tol if still present, else default to middle or first */
+      if (!state.activeTol || !tolCols.find(t => t.key === state.activeTol)) {
+        const fiveIdx = tolCols.findIndex(t => t.key === '5');
+        state.activeTol = fiveIdx >= 0 ? '5' : tolCols[Math.floor(tolCols.length / 2)]?.key || tolCols[0]?.key;
+      }
+      buildTolButtons();
+      buildSchemaDisplay();
+    }
+
+    state.lastUpdated = new Date();
+    document.getElementById('sheet-meta').textContent =
+      `Dream Play · ${rowCount} metrics · updated ${state.lastUpdated.toLocaleTimeString()}`;
+
+    setStatus('live');
+    clearError();
+
+    if (isRefresh) {
+      const msgs = [];
+      if (rowCount !== prevRowCount) msgs.push(`${rowCount - prevRowCount > 0 ? '+' : ''}${rowCount - prevRowCount} rows`);
+      if (tolChanged) msgs.push(`${tolCols.length - prevTolCount > 0 ? '+' : ''}${tolCols.length - prevTolCount} columns`);
+      showToast(msgs.length ? `Updated · ${msgs.join(', ')}` : 'Up to date');
+    }
+
+    render();
+  } catch (err) {
+    if (isRefresh) {
+      showToast('Refresh failed — showing last data');
+      setStatus('warn');
+      showError(`Could not reach Google Sheets: ${err.message}. Showing last known data. Make sure the sheet is shared as "Anyone with the link → Viewer".`);
+    } else {
+      /* First load failure */
+      setStatus('error');
+      showError(`Could not load from Google Sheets: ${err.message}.<br>Make sure the sheet is shared as <strong>Anyone with the link → Viewer</strong>. The dashboard will retry automatically.`);
+      document.getElementById('sheet-meta').textContent = 'Dream Play · connection error';
+    }
+  } finally {
+    document.getElementById('refresh-btn').classList.remove('spinning');
+  }
+}
+
+function startAutoRefresh() {
+  secondsLeft = REFRESH_INTERVAL_MS / 1000;
+  clearInterval(countdownTimer);
+  clearTimeout(refreshTimer);
+
+  countdownTimer = setInterval(() => {
+    secondsLeft--;
+    const el = document.getElementById('countdown');
+    if (secondsLeft > 0) {
+      el.textContent = `refresh in ${secondsLeft}s`;
+    } else {
+      el.textContent = 'refreshing…';
+    }
+  }, 1000);
+
+  refreshTimer = setTimeout(async () => {
+    clearInterval(countdownTimer);
+    await loadData(true);
+    startAutoRefresh();
+  }, REFRESH_INTERVAL_MS);
+}
+
+function manualRefresh() {
+  clearInterval(countdownTimer);
+  clearTimeout(refreshTimer);
+  loadData(true).then(() => startAutoRefresh());
+}
+
+/* ─────────────────────────────────────────────
+   BUILD DYNAMIC UI
+───────────────────────────────────────────── */
+function buildTolButtons() {
+  const track = document.getElementById('tol-track');
+  track.innerHTML = '';
+  state.tolCols.forEach(tc => {
+    const btn = document.createElement('button');
+    btn.className = 'tol-btn' + (tc.key === state.activeTol ? ' active' : '');
+    btn.dataset.tol = tc.key;
+    btn.textContent = tc.label;
+    btn.onclick = () => setTol(tc.key);
+    track.appendChild(btn);
+  });
+  updateTolDisplay();
+}
+
+function buildSchemaDisplay() {
+  const el = document.getElementById('schema-cols');
+  el.innerHTML = '';
+  state.tolCols.forEach(tc => {
+    const pill = document.createElement('span');
+    pill.className = 'schema-col' + (tc.key === state.activeTol ? ' active-col' : '');
+    pill.id = 'sc-' + tc.key;
+    pill.textContent = tc.header;
+    el.appendChild(pill);
+  });
+}
+
+function updateTolDisplay() {
+  const tc = state.tolCols.find(t => t.key === state.activeTol);
+  if (!tc) return;
+  const isExact = tc.key === 'exact';
+  document.getElementById('tol-display').innerHTML =
+    `${tc.label} <span>${isExact ? 'accuracy' : 'tolerance'}</span>`;
+
+  /* update schema pills */
+  document.querySelectorAll('.schema-col').forEach(el => {
+    el.classList.toggle('active-col', el.id === 'sc-' + state.activeTol);
+  });
+}
+
+/* ─────────────────────────────────────────────
+   FILTER CONTROLS
+───────────────────────────────────────────── */
+function setTol(key) {
+  state.activeTol = key;
+  document.querySelectorAll('.tol-btn').forEach(b => b.classList.toggle('active', b.dataset.tol === key));
+  updateTolDisplay();
+  render();
+}
+
+function toggleVerdict(v) {
+  if (state.verdicts.has(v) && state.verdicts.size === 1) return;
+  if (state.verdicts.size === 4) { state.verdicts = new Set([v]); }
+  else if (state.verdicts.has(v)) { state.verdicts.delete(v); }
+  else { state.verdicts.add(v); }
+  updateVerdictUI(); render();
+}
+function updateVerdictUI() {
+  ['pass','cond','fail','na'].forEach(v => {
+    const el = document.getElementById('vt-' + v);
+    el.className = 'verdict-toggle';
+    if (state.verdicts.has(v)) el.classList.add('active-' + v);
+  });
+}
+function setPri(p) {
+  state.pri = p;
+  document.querySelectorAll('.pri-btn').forEach(b => b.classList.toggle('active', b.dataset.pri === p));
+  render();
+}
+function setSort(col) {
+  if (state.sortCol === col) state.sortDir *= -1;
+  else { state.sortCol = col; state.sortDir = 1; }
+  render();
+}
+
+/* ─────────────────────────────────────────────
+   VERDICT LOGIC
+───────────────────────────────────────────── */
+function getVerdict(actual, min) {
+  if (min === null) return 'na';
+  if (actual >= min) return 'pass';
+  if (actual >= min - 10) return 'cond';
+  return 'fail';
+}
+function verdictLabel(v) { return { pass:'Include', cond:'Conditional', fail:'Exclude', na:'No Target Set' }[v]; }
+
+/* ─────────────────────────────────────────────
+   RENDER TABLE
+───────────────────────────────────────────── */
+function render() {
+  if (!state.activeTol || state.data.length === 0) return;
+  const search = document.getElementById('search-input').value.toLowerCase();
+
+  const enriched = state.data.map(r => {
+    const actual  = r.vals[state.activeTol] ?? 0;
+    const verdict = getVerdict(actual, r.min);
+    const gap     = r.min !== null ? actual - r.min : null;
+    return { ...r, actual, verdict, gap };
+  });
+
+  /* update summary counts */
+  const counts = { pass:0, cond:0, fail:0, na:0 };
+  enriched.forEach(r => counts[r.verdict]++);
+  ['pass','cond','fail','na'].forEach(v => {
+    document.getElementById('s-' + v).textContent  = counts[v];
+    document.getElementById('vc-' + v).textContent = counts[v];
+  });
+
+  /* filter */
+  let rows = enriched.filter(r => {
+    if (!state.verdicts.has(r.verdict)) return false;
+    if (state.pri !== 'all' && r.pri !== state.pri) return false;
+    if (search && !r.name.toLowerCase().includes(search) && !r.id.toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  /* sort */
+  const so = { pass:0, cond:1, fail:2, na:3 };
+  rows.sort((a, b) => {
+    let av, bv;
+    if      (state.sortCol === 'name')   { av = a.name;    bv = b.name; }
+    else if (state.sortCol === 'actual') { av = a.actual;  bv = b.actual; }
+    else if (state.sortCol === 'min')    { av = a.min ?? -1; bv = b.min ?? -1; }
+    else if (state.sortCol === 'gap')    { av = a.gap ?? -999; bv = b.gap ?? -999; }
+    else                                 { av = so[a.verdict]; bv = so[b.verdict]; }
+    if (typeof av === 'string') return state.sortDir * av.localeCompare(bv);
+    return state.sortDir * (av - bv);
+  });
+
+  document.getElementById('result-count').textContent = `${rows.length} of ${state.data.length} metrics`;
+
+  if (rows.length === 0) {
+    document.getElementById('table-area').innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg><p>No metrics match current filters</p></div>`;
+    return;
+  }
+
+  const si = col => {
+    const a = state.sortCol === col;
+    return `<span class="sort-icon${a ? ' sort-active' : ''}">${a ? (state.sortDir === 1 ? '↑' : '↓') : '↕'}</span>`;
+  };
+
+  const tc = state.tolCols.find(t => t.key === state.activeTol);
+  const colLabel = tc ? tc.header : state.activeTol;
+
+  let html = `<table><thead><tr>
+    <th style="min-width:200px" onclick="setSort('name')">Metric name${si('name')}</th>
+    <th style="width:52px">Priority</th>
+    <th style="width:82px" onclick="setSort('min')">Min target${si('min')}</th>
+    <th style="width:150px" onclick="setSort('actual')">${colLabel}${si('actual')}</th>
+    <th style="width:68px" onclick="setSort('gap')">Gap${si('gap')}</th>
+    <th style="width:128px" onclick="setSort('verdict')">Verdict${si('verdict')}</th>
+  </tr></thead><tbody>`;
+
+  rows.forEach(r => {
+    const ac = { pass:'actual-pass', cond:'actual-cond', fail:'actual-fail', na:'actual-na' }[r.verdict];
+    const fc = { pass:'fill-pass',   cond:'fill-cond',   fail:'fill-fail',   na:'fill-na'  }[r.verdict];
+    const bc = { pass:'badge-pass',  cond:'badge-cond',  fail:'badge-fail',  na:'badge-na' }[r.verdict];
+    const gH = r.gap !== null
+      ? `<span class="gap-val ${r.gap >= 0 ? 'gap-pos' : r.gap >= -10 ? 'gap-neg-slight' : 'gap-neg'}">${r.gap >= 0 ? '+' : ''}${r.gap}pp</span>`
+      : `<span class="gap-na">—</span>`;
+    const mH = r.min !== null ? `<span class="min-val">${r.min}%</span>` : `<span class="min-na">—</span>`;
+    html += `<tr>
+      <td><div class="metric-name">${r.name}</div><div class="metric-id">${r.id || '—'}</div></td>
+      <td><span class="pri-tag tag-${r.pri ? r.pri.toLowerCase() : 'p1'}">${r.pri || '—'}</span></td>
+      <td>${mH}</td>
+      <td><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill ${fc}" style="width:${r.actual}%"></div></div><span class="actual-val ${ac}">${r.actual}%</span></div></td>
+      <td>${gH}</td>
+      <td><span class="verdict-badge ${bc}">${verdictLabel(r.verdict)}</span></td>
+    </tr>`;
+  });
+
+  html += '</tbody></table>';
+  document.getElementById('table-area').innerHTML = html;
+}
+
+/* ─────────────────────────────────────────────
+   UI HELPERS
+───────────────────────────────────────────── */
+function setStatus(s) {
+  const dot = document.getElementById('status-dot');
+  const lbl = document.getElementById('data-status');
+  if (s === 'live')  { dot.style.background = 'var(--green)'; lbl.textContent = 'Live · Google Sheets'; }
+  if (s === 'warn')  { dot.style.background = 'var(--amber)'; lbl.textContent = 'Using cached data'; }
+  if (s === 'error') { dot.style.background = 'var(--red)';   lbl.textContent = 'Connection error'; }
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function showError(html) {
+  document.getElementById('error-area').innerHTML = `<div class="error-banner">${html}</div>`;
+}
+function clearError() {
+  document.getElementById('error-area').innerHTML = '';
+}
+
+/* ─────────────────────────────────────────────
+   INIT
+───────────────────────────────────────────── */
+updateVerdictUI();
+loadData(false).then(() => startAutoRefresh());
+</script>
+</body>
+</html>
